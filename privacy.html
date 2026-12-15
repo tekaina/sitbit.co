@@ -84,10 +84,10 @@
 <body>
 
 <h1>SitBit Privacy Policy</h1>
-<p><strong>Last updated: May 5, 2026</strong></p>
+<p><strong>Last updated: December 15, 2026</strong></p>
 
 <div class="section-box">
-  <p><strong>SitBit</strong> is a habit-building app for adults who spend long hours sitting. It helps users build healthier routines with desk exercises, movement reminders, snack tracking, streaks, quests, and group sports session features.</p>
+  <p><strong>SitBit</strong> is a habit-building and active community app for adults who spend long hours sitting. It helps users build healthier routines with desk exercises, movement reminders, snack tracking, streaks, quests, group sports sessions, opt-in Play Discovery ("Players Nearby"), and 1-on-1 sports coaching.</p>
   <p><strong>Developer:</strong> TekainaM &nbsp;|&nbsp; <strong>Contact:</strong> <a href="mailto:support@sitbit.co">support@sitbit.co</a></p>
 </div>
 
@@ -96,31 +96,35 @@
      ================================================ -->
 <h2 id="delete-account">Delete Your Account &amp; Data</h2>
 <div class="delete-box">
-  <p><strong>You have the right to delete your SitBit account and all associated personal data at any time.</strong></p>
+  <p><strong>You have the right to delete your SitBit account and associated personal data at any time.</strong></p>
 
   <h3>How to delete your data:</h3>
   <ol>
-    <li>Open SitBit and go to <strong>Settings → Delete Account</strong>.</li>
+    <li>Open SitBit, go to <strong>Settings</strong> (via your account / profile menu), scroll to the account section, and tap <strong>Delete Account?</strong> (re-authentication is required to confirm).</li>
     <li>If you no longer have the app installed, send an email to <a href="mailto:support@sitbit.co">support@sitbit.co</a> with the subject line: <strong>Delete my SitBit account</strong>.</li>
     <li>Include the email address used for your account and, if possible, the approximate date you created it.</li>
   </ol>
 
-  <h3>What gets deleted:</h3>
+  <h3>What gets deleted or deactivated:</h3>
   <ul>
-    <li>Your account profile (name, email, avatar)</li>
-    <li>Your exercise history, streaks, quests, and habit logs</li>
-    <li>Your snack and water tracking data</li>
-    <li>Your participation records in group sports sessions</li>
-    <li>Your ratings, rankings, and in-app progress data</li>
-    <li>Any location data associated with your account</li>
-    <li>Any push notification tokens linked to your account</li>
+    <li>Your account profile (name, email, avatar) and sign-in credentials (Firebase Authentication)</li>
+    <li>Your exercise history, streaks, quests, body metrics, and snack and water tracking logs</li>
+    <li>Group sports sessions you hosted (including field positions and waiting lists) and your private attendance statistics</li>
+    <li>All Play Discovery records associated with your account: active or paused player presence (<code>play_presence</code>), server-only snapped coordinates (<code>play_presence_private</code>), 18+ and photo consent records, and match state documents; pending Play/Wave signals are withdrawn or expired and active matches are closed</li>
+    <li>Coaching trainer private records (private street address/location secrets, verification metadata, application drafts, and terms records), trainer applications (<code>versions</code> and <code>decisions</code>), and uploaded verification/profile/media/support storage files via our server-side deletion cleanup pipeline; any public trainer profile is immediately deactivated (<code>isActive: false</code>) so it can no longer be booked</li>
+    <li>Your blocked-user lists, push notification tokens, in-app notification records, and local app storage on your device</li>
+  </ul>
+
+  <h3>What gets anonymized ("Former player"):</h3>
+  <ul>
+    <li>Messages you previously sent in <strong>group game chats</strong> and <strong>Play Discovery match chats</strong>, as well as sender snapshots on outbound Play/Wave signals, remain visible only to keep other participants' existing threads coherent, with your sender name replaced by <strong>"Former player"</strong> and your profile photo removed.</li>
   </ul>
 
   <h3>Deletion timeline:</h3>
-  <p>We will permanently delete your account and all associated personal data within <strong>30 days</strong> of receiving your request. You will receive an email confirmation when deletion is complete.</p>
+  <p>Confirming <strong>Delete Account?</strong> in the app immediately deletes your profile, personal habit/snack/quest subcollections, hosted games, Play Discovery presence/coordinates/consents, push tokens, and authentication account, triggers message anonymization and trainer profile deactivation, and initiates server-side cleanup of private coaching, media, and attendance records. Emailed deletion requests and any remaining scheduled cleanup items are completed within <strong>30 days</strong>.</p>
 
   <h3>What we may retain after deletion:</h3>
-  <p>We may retain certain minimal data beyond the 30-day window <strong>only</strong> if required by applicable law, to prevent fraud or abuse, or to resolve active legal disputes. Any retained data will be held no longer than legally required and will not be used for any marketing or app features.</p>
+  <p>Shared booking records (<code>coaching_sessions</code>, from which exact meeting-point addresses/coordinates are scrubbed once a session is completed or cancelled), reviews already published on completed bookings, and minimal safety/moderation or audit records may be retained beyond deletion <strong>only</strong> as necessary to maintain shared booking records, prevent fraud or abuse, resolve active disputes, or comply with applicable legal obligations.</p>
 </div>
 
 <!-- ================================================
@@ -128,7 +132,7 @@
      ================================================ -->
 <h2 id="retention">Data Retention</h2>
 <div class="retention-box">
-  <p>We only retain your personal data for as long as it is necessary to provide the SitBit service. The table below describes our specific retention periods by data type:</p>
+  <p>We retain personal data only for as long as necessary to provide SitBit features, keep the community safe, and comply with legal obligations. The table below describes our retention periods by data type:</p>
 
   <table>
     <thead>
@@ -141,53 +145,83 @@
     <tbody>
       <tr>
         <td>Account profile (name, email, avatar)</td>
-        <td>Until account deletion + 30 days</td>
-        <td>Necessary to provide core app features</td>
+        <td>Deleted immediately on in-app account deletion (or within 30 days of emailed request)</td>
+        <td>Necessary to provide core account and profile features</td>
       </tr>
       <tr>
-        <td>Exercise history, streaks, and quest logs</td>
-        <td>Until account deletion + 30 days</td>
-        <td>Core habit-tracking functionality</td>
+        <td>Exercise history, streaks, quests, snack &amp; water logs, and body metrics</td>
+        <td>Deleted immediately on in-app account deletion (or within 30 days of emailed request)</td>
+        <td>Core habit, movement, and fuel tracking functionality</td>
       </tr>
       <tr>
-        <td>Snack and water tracking logs</td>
-        <td>Until account deletion + 30 days</td>
-        <td>Core health tracking functionality</td>
+        <td>Group sports sessions &amp; attendance records</td>
+        <td>Hosted games and private attendance stats deleted on account deletion; attendance reports expire after 365 days (12 months)</td>
+        <td>Organizer game management and fair attendance reliability</td>
       </tr>
       <tr>
-        <td>Group session participation records</td>
-        <td>Until account deletion + 30 days</td>
-        <td>Required for rankings and social features</td>
+        <td>Group game chat &amp; Play Discovery match chat messages</td>
+        <td>Group game chat becomes read-only 7 days after session end and is scheduled for cleanup 30 days after session end; Play Discovery match threads expire after 14 days of inactivity (30 days if linked to a game); sent messages are anonymized to <strong>"Former player"</strong> on account deletion</td>
+        <td>In-game and post-match coordination while limiting long-term chat storage</td>
       </tr>
       <tr>
-        <td>Ratings and ranking scores</td>
-        <td>Until account deletion + 30 days</td>
-        <td>Core Play Together feature</td>
+        <td>Play Discovery availability &amp; coarse location (<code>play_presence</code> / <code>play_presence_private</code>)</td>
+        <td>Up to 2 to 24 hours (selected availability window), or cleared immediately when you pause, expire, are hidden by moderation, or delete your account</td>
+        <td>Opt-in broadcast of nearby sports availability via a coarse ~5 km &times; 5 km grid cell and area label without exposing coordinates to other users</td>
       </tr>
       <tr>
-        <td>Location data</td>
-        <td>Not stored persistently; used in real time only</td>
-        <td>Used only to show nearby games at the moment of use</td>
+        <td>Play Discovery signals (<code>play_signals</code>)</td>
+        <td>Up to 7 days (24-hour cooldown after decline); withdrawn and anonymized (<strong>"Former player"</strong>) on account deletion</td>
+        <td>Deliver Wave/Play match invitations and enforce anti-spam rate limits</td>
       </tr>
       <tr>
-        <td>Device identifiers and push tokens</td>
-        <td>Until account deletion or token refresh</td>
-        <td>Required to deliver push notifications</td>
+        <td>Nearby Open Games &amp; Map Picker device location</td>
+        <td>Foreground approximate location used in memory only for nearby games/city detection; precise location used only transiently in memory when you explicitly tap "Use my current location" in the Map Picker (never collected in the background)</td>
+        <td>Center nearby open games or help select a game venue; only the final game venue you choose is stored on that game</td>
       </tr>
       <tr>
-        <td>Crash logs and diagnostic data</td>
+        <td>Ratings, rankings &amp; reliability badges</td>
+        <td>Until account deletion + up to 30 days (reviews on completed coaching bookings retained unless removed)</td>
+        <td>Play Together rankings, reliability indicators, and trainer feedback</td>
+      </tr>
+      <tr>
+        <td>Coaching trainer applications &amp; private trainer records</td>
+        <td>While trainer account is active or under review; public profile deactivated immediately on account deletion and private records/media queued for purge cleanup</td>
+        <td>Verify coach eligibility, display blurred public area, and operate coaching marketplace</td>
+      </tr>
+      <tr>
+        <td>Coaching ID &amp; credential verification images (optional)</td>
+        <td>ID document images targeted for automated purge 30 days after verification decision, or immediately upon verification withdrawal or account deletion (government ID numbers are never stored)</td>
+        <td>Optional identity/qualification verification while minimizing sensitive image storage</td>
+      </tr>
+      <tr>
+        <td>Coaching bookings &amp; booking messages (<code>coaching_sessions</code>)</td>
+        <td>Exact meeting-point address and coordinates scrubbed immediately upon session completion, cancellation, decline, or no-show; shared booking history preserved for participating trainee and trainer</td>
+        <td>Protect exact coaching locations while preserving mutual session and review records</td>
+      </tr>
+      <tr>
+        <td>Moderation reports &amp; evidence attachments</td>
+        <td>Attached report evidence: 90 days (closed), 180 days (open), or 365 days (escalated); support communications up to 2 years</td>
+        <td>Safety review, abuse investigation, and support resolution</td>
+      </tr>
+      <tr>
+        <td>Play Discovery non-personal daily aggregates</td>
+        <td>Aggregate daily counts only (players live, waves, plays, matches, games created, reports); contain zero personal identifiers</td>
+        <td>Service reliability and safety monitoring without user tracking</td>
+      </tr>
+      <tr>
+        <td>Device push tokens &amp; in-app notifications</td>
+        <td>FCM push tokens until account deletion or token refresh; in-app notification records expire after 90 days</td>
+        <td>Deliver push and in-app notifications respecting quiet hours and mutes</td>
+      </tr>
+      <tr>
+        <td>Server diagnostic logs</td>
         <td>Up to 90 days</td>
-        <td>Used for app stability and bug resolution</td>
-      </tr>
-      <tr>
-        <td>Support emails and communications</td>
-        <td>Up to 2 years</td>
-        <td>To track and resolve support issues</td>
+        <td>App stability, security, and bug resolution</td>
       </tr>
     </tbody>
   </table>
 
-  <p>When the retention period ends or you request deletion, data is securely deleted or anonymized from our systems and our service providers (Firebase / Google Cloud).</p>
+  <p>When the retention period ends or you delete your account, data is securely deleted or anonymized as described above from our systems and our service providers (Firebase / Google Cloud).</p>
 </div>
 
 <h2>1. Introduction</h2>
@@ -195,65 +229,103 @@
 
 <h2>2. Data We Collect</h2>
 <ul>
-  <li><strong>Account information:</strong> name, email address, and profile photo from Google Sign-In or email/password registration.</li>
-  <li><strong>App activity:</strong> exercises completed, streaks, quests, ratings given and received, session participation, and related timestamps.</li>
-  <li><strong>Health and fitness information:</strong> snack logs, water intake tracking, movement activity, and habit progress data you choose to enter.</li>
-  <li><strong>Location data:</strong> approximate or precise location, only when you enable it, to support nearby game discovery and related features. We do not store your location persistently.</li>
-  <li><strong>Device and diagnostic data:</strong> app interaction logs, crash reports, and device push notification tokens used for app functionality and notifications.</li>
-  <li><strong>Support communications:</strong> any information you choose to send us by email when contacting support.</li>
+  <li><strong>Account information:</strong> name, email address, and optional profile photo from Google Sign-In, Apple Sign-In, or email/password registration, plus optional date of birth if entered on your profile.</li>
+  <li><strong>App activity:</strong> exercises completed, streaks, quests, sport skill levels, language preferences, ratings given and received, group session participation, attendance records, and related timestamps.</li>
+  <li><strong>Health and fitness information:</strong> snack logs, water intake tracking, movement activity, optional height/weight metrics, and habit progress data you choose to enter.</li>
+  <li><strong>Location data (coarse, opt-in temporary broadcast, or transient map action):</strong>
+    <ul>
+      <li><strong>Nearby Open Games &amp; city selection:</strong> foreground approximate location (only while actively using those screens) or manual city/area search. SitBit never collects location in the background.</li>
+      <li><strong>Play Discovery ("Players Nearby"):</strong> strictly opt-in (off by default). When you choose to Go Live, SitBit uses foreground approximate location or manual area entry, snaps coordinates to a coarse ~0.01&deg; grid, and stores a coarse district/city cell (<code>geohash5</code>) and area label in <code>play_presence</code> (with snapped coordinates stored only in server-private <code>play_presence_private</code>) for your chosen window of <strong>2 to 24 hours</strong> until you pause, expire, or delete your account. Exact or snapped coordinates are never sent to other users' devices.</li>
+      <li><strong>Map Picker (creating or editing a game/location):</strong> precise device location is used <strong>only transiently</strong> on your device in memory and <strong>only</strong> if you explicitly tap <strong>"Use my current location"</strong>. SitBit does not track or store your continuous precise location; only the final venue location you confirm for a game is saved on that game.</li>
+    </ul>
+  </li>
+  <li><strong>Play Discovery records:</strong> your opt-in sports, play window, availability status, server-recorded 18+ eligibility confirmation (from profile date of birth or explicit self-declaration), Photo Consent status (off by default), Wave/Play signals, mutual match connections, match-only chat messages, and block or safety report actions.</li>
+  <li><strong>Coaching &amp; trainer records:</strong> trainer profile details, blurred/coarse public area, private address/coordinates in <code>trainer_private</code>, trainer application snapshots and review decisions, optional uploaded qualification certificates and ID document photos (with explicit consent; government ID numbers are never collected or stored), coaching booking requests, in-booking chat messages, and completed-session reviews.</li>
+  <li><strong>Device and diagnostic data:</strong> push notification tokens (FCM), server function diagnostic logs, and support or safety report submissions you send us.</li>
+  <li><strong>Support communications:</strong> information and attachments you submit through in-app reporting/support or by email when contacting support.</li>
 </ul>
 
 <h2>3. How We Use Your Data</h2>
 <ul>
-  <li>Provide, operate, and personalize SitBit features and content.</li>
-  <li>Save and sync your progress and settings across devices.</li>
-  <li>Support account creation, sign-in, and security.</li>
-  <li>Send push notifications, reminders, and account-related messages.</li>
-  <li>Show nearby group games and enable Play Together session features when location is enabled.</li>
-  <li>Calculate rankings and leaderboards within the Play Together feature.</li>
-  <li>Respond to account deletion, data access, and support requests.</li>
-  <li>Monitor and improve app stability and performance.</li>
+  <li>Provide, operate, and personalize SitBit movement, nutrition, and AI coaching summary features.</li>
+  <li>Save and sync your progress, preferences, and language settings across devices.</li>
+  <li>Support account creation, sign-in, email verification, and App Check security.</li>
+  <li>Send push notifications and reminders (respecting your category toggles and quiet hours).</li>
+  <li>Show nearby group games and enable Play Together and opt-in Play Discovery features when enabled.</li>
+  <li>Operate 1-on-1 match chat between mutually matched adults and facilitate prefilled group game invitations.</li>
+  <li>Operate the Coaching marketplace, optional trainer verification, booking lifecycle, and fair attendance tracking.</li>
+  <li>Enforce safety controls, rate limits, user blocks, moderation reports, and automated abuse mitigation.</li>
+  <li>Respond to account deletion, verification withdrawal, data access, and support requests.</li>
 </ul>
 
 <h2>4. How We Share Your Data</h2>
-<p>We do not sell, rent, or trade your personal data to third parties. We share data only with the service providers we use to operate SitBit:</p>
+<p>We do not sell, rent, or trade your personal data to third parties or share personal data with third-party ad networks. We share data only as necessary to run the app:</p>
 <ul>
-  <li><strong>Google Firebase</strong> — Authentication, cloud database (Firestore), cloud storage, push notifications (FCM), and crash analytics.</li>
+  <li><strong>Google Firebase (service provider)</strong> — Authentication, Cloud Firestore, Cloud Functions, Cloud Storage, Cloud Messaging (push notifications), and Remote Config.</li>
+  <li><strong>Other signed-in SitBit users (feature-scoped visibility only):</strong>
+    <ul>
+      <li><strong>Group games &amp; rankings:</strong> game participants can see your display name, game chat messages, and Match Points / reliability tier badge (without exposing detailed attendance logs).</li>
+      <li><strong>Play Discovery ("Players Nearby"):</strong> only when you opt in to Go Live, eligible adult users in nearby coarse grid cells see your allowlisted card (display name, sports, skill level, languages, coarse area label, distance band, and profile photo <em>only</em> if Photo Consent is enabled; coordinates are never shared). Direct chat opens only after a mutual match.</li>
+      <li><strong>1-on-1 Coaching:</strong> public trainer profiles display coarse/blurred area only; a trainer's exact meeting-point address and coordinates are shared only with the booked trainee while the in-person booking is in <code>accepted</code> status, and are scrubbed once it finishes or is cancelled.</li>
+    </ul>
+  </li>
 </ul>
-<p>These providers are contractually required to protect your data and may not use it for their own purposes beyond what is needed to operate their services.</p>
+<p>Our infrastructure providers are contractually obligated to protect your data and process it only to operate our services.</p>
 
 <h2>5. Third-Party Services</h2>
-<p>SitBit uses the following third-party services:</p>
+<p>SitBit uses Google / Firebase services (including Google Cloud / Gemini API via Cloud Functions for optional AI Coach text generation):</p>
 <ul>
   <li><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">Firebase Privacy &amp; Security</a></li>
   <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a></li>
   <li><a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer">Google Terms of Service</a></li>
 </ul>
 
-<h2>6. Location Permissions</h2>
-<p>If you enable location features, SitBit uses your device location in real time to show nearby public games. We do not store your precise location persistently in our database. You can revoke location permission at any time in your device settings; if you do, nearby game discovery will not function, but all other app features remain available.</p>
+<h2>6. Location Permissions &amp; Location Storage</h2>
+<p>SitBit requests location access <strong>only in the foreground</strong> while you use location-powered features and <strong>never collects background location</strong> (<code>ACCESS_BACKGROUND_LOCATION</code> and background location services are not used).</p>
+<ul>
+  <li><strong>Nearby Open Games &amp; City Detection:</strong> uses foreground approximate location (or manual city/district search) in real time without storing your personal location history.</li>
+  <li><strong>Play Discovery ("Players Nearby"):</strong> turned off by default and strictly opt-in. Your coarse location is saved in <code>play_presence</code> as a coarse district cell (<code>geohash5</code>), sanitized <code>areaLabel</code>, and <code>distanceBand</code> (with snapped coordinates stored separately in server-only <code>play_presence_private</code> that no other user can read) for <strong>up to 2 to 24 hours</strong> depending on your selected availability window, until you tap Pause, your window expires (enforced every 15 minutes and by database TTL), moderation removes the card, or you delete your account.</li>
+  <li><strong>Map Picker (creating or editing a game/location):</strong> uses precise device location <strong>only transiently</strong> in memory and <strong>only</strong> if you tap <strong>"Use my current location"</strong>.</li>
+  <li><strong>Manual fallback &amp; revocation:</strong> you can search for a city or district manually without granting GPS permission, and you can revoke location permission anytime in your device settings while keeping all non-location SitBit features available.</li>
+</ul>
 
-<h2>7. Data Security</h2>
-<p>We implement reasonable technical and organizational security measures to protect your personal data, including secure HTTPS transmission, Firebase security rules, and access controls. While we take data security seriously, no system is completely immune to unauthorized access, so we cannot guarantee absolute security.</p>
+<h2>7. Play Discovery ("Players Nearby")</h2>
+<ul>
+  <li><strong>Opt-in by default &amp; 18+ restriction:</strong> Play Discovery is off by default and strictly limited to signed-in adults aged <strong>18+</strong>. Before your first broadcast or feed browse, SitBit verifies 18+ eligibility from your profile date of birth (if provided) or a server-recorded 18+ self-declaration, and requires verified email for email/password accounts. Known underage accounts are blocked.</li>
+  <li><strong>Optional Photo Consent:</strong> Displaying your profile photo on a Play Discovery card requires your separate <strong>Photo Consent</strong> toggle (<strong>off by default</strong>); otherwise, only your initials are shown. You can disable Photo Consent or pause your card anytime.</li>
+  <li><strong>Signals &amp; match-only chat:</strong> Players cannot send unsolicited free-text direct messages before matching. You can send rate-limited <strong>Wave</strong> or <strong>Play</strong> signals; 1-on-1 match chat unlocks only after a mutual match (Wave + Play/Wave back) and allows per-thread muting and message removal. Creating a game directly from a match pre-fills the game for that matched pair only.</li>
+  <li><strong>Blocks, reports &amp; automated safety:</strong> You can block or report any player card or match at any time. Blocking prevents discovery visibility, signals, invites, and match messaging in both directions. When <strong>3 unique reporters</strong> (or <strong>2</strong> for high-severity reports) report an active card or match, SitBit can automatically hide the presence card or close the match pending moderator review. Administrators can also remove a card or close a match after reviewing a report.</li>
+  <li><strong>Retention &amp; deletion:</strong> Presence cards expire in 2–24 hours; pending signals expire in 7 days (24-hour decline cooldown); unlinked matches expire after 14 days of inactivity (30 days if linked to a game). Server analytics are limited to non-personal daily aggregate counters (zero user IDs). Account deletion immediately removes presence, private coordinates, consents, and match states, withdraws/anonymizes signals, closes active matches, and overwrites your sent match messages with <strong>"Former player"</strong>.</li>
+</ul>
 
-<h2>8. Your Rights</h2>
+<h2>8. Coaching &amp; Trainer Records</h2>
+<ul>
+  <li><strong>Trainer profiles &amp; applications:</strong> Trainers who apply or publish a coaching profile submit sports, bio, qualifications, pricing, availability, and optional intro media. Public profiles show only a blurred/coarse location; exact addresses and coordinates live separately in <code>trainer_private</code> (accessible only to the trainer and server/moderation review). Application versions and review decisions are stored under <code>trainer_applications</code>.</li>
+  <li><strong>Optional ID &amp; credential verification:</strong> Trainers may optionally upload photos of qualification certificates and/or an ID document with explicit verification privacy consent to receive an approved verification indicator. SitBit <strong>never</strong> collects or stores government ID numbers. ID document images are stored privately in restricted storage, scheduled for automatic deletion <strong>30 days after the verification decision</strong>, and can be deleted early at any time by withdrawing verification.</li>
+  <li><strong>Bookings, private meeting point &amp; reviews:</strong> Booking requests, scheduling updates, and 1-to-1 booking messages in <code>coaching_sessions</code> are readable only by the participating trainee and trainer (direct client deletion is disabled to protect both parties' booking history). If a session is in-person and accepted, the trainer's exact meeting point is temporarily attached to that booking and automatically scrubbed when the session completes, is cancelled, declined, or marked no-show. Trainees may leave public reviews on completed bookings.</li>
+</ul>
+
+<h2>9. Data Security</h2>
+<p>We implement technical and organizational security measures including HTTPS/TLS encryption in transit, Firebase Authentication, Firebase App Check, strict server-enforced Firestore and Storage security rules, and server-only collections for sensitive coordinates and verification records. No electronic transmission or storage system is guaranteed 100% immune to risk.</p>
+
+<h2>10. Your Rights</h2>
 <p>Depending on your location, you may have the following rights regarding your personal data:</p>
 <ul>
   <li><strong>Access:</strong> Request a summary of the personal data we hold about you.</li>
   <li><strong>Correction:</strong> Request correction of inaccurate or incomplete data.</li>
-  <li><strong>Deletion:</strong> Request deletion of your account and personal data (see the Data Deletion section above).</li>
+  <li><strong>Deletion:</strong> Delete your account in-app via <strong>Settings → Delete Account?</strong> or by email (see the Data Deletion section above).</li>
   <li><strong>Portability:</strong> Request a copy of your data in a portable format.</li>
-  <li><strong>Withdrawal of consent:</strong> Revoke location or notification permissions at any time through your device settings.</li>
+  <li><strong>Withdrawal of consent:</strong> Pause Play Discovery, toggle off Photo Consent, withdraw optional trainer ID/credential verification, or revoke location and notification permissions at any time.</li>
 </ul>
 <p>To exercise any of these rights, contact us at <a href="mailto:support@sitbit.co">support@sitbit.co</a>. We will respond within 30 days.</p>
 
-<h2>9. Children's Privacy</h2>
-<p>SitBit is intended for users 18 years of age and older. We do not knowingly collect personal data from children under 18. If we become aware that we have inadvertently collected data from a child under 18, we will promptly delete it. If you believe a child has provided us with personal data, please contact us at <a href="mailto:support@sitbit.co">support@sitbit.co</a>.</p>
+<h2>11. Children's Privacy</h2>
+<p>SitBit is intended for users 18 years of age and older, and Play Discovery features enforce an 18+ eligibility check. We do not knowingly collect personal data from children under 18. If we become aware that we have inadvertently collected data from someone under 18, we will promptly delete it. Contact <a href="mailto:support@sitbit.co">support@sitbit.co</a> if you believe a minor has provided personal data.</p>
 
-<h2>10. Changes to This Policy</h2>
-<p>We may update this Privacy Policy from time to time to reflect changes in our practices or applicable law. When we make material changes, we will update the "Last updated" date at the top of this page and may notify users via the app or email. Continued use of SitBit after changes are posted constitutes acceptance of the updated policy.</p>
+<h2>12. Changes to This Policy</h2>
+<p>We may update this Privacy Policy from time to time to reflect changes in our features, practices, or applicable law. When we make updates, we update the "Last updated" date at the top of this page. Continued use of SitBit after updates are posted constitutes acceptance of the updated policy.</p>
 
-<h2>11. Contact Us</h2>
+<h2>13. Contact Us</h2>
 <div class="contact">
   <strong>For privacy requests, data deletion, or questions:</strong><br><br>
   <strong>Developer:</strong> TekainaM<br>
