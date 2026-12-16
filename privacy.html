@@ -84,7 +84,7 @@
 <body>
 
 <h1>SitBit Privacy Policy</h1>
-<p><strong>Last updated: December 16, 2026</strong></p>
+<p><strong>Last updated: December 16, 2026 (App version 1.4.0)</strong></p>
 
 <div class="section-box">
   <p><strong>SitBit</strong> is a habit-building and active community app for adults who spend long hours sitting. It helps users build healthier routines with desk exercises, movement reminders, snack tracking, streaks, quests, group sports sessions, opt-in Play Discovery ("Find players" / "Players"), and 1-on-1 sports coaching.</p>
@@ -107,7 +107,7 @@
 
   <h3>What gets deleted or deactivated:</h3>
   <ul>
-    <li>Your account profile (name, email, avatar) and sign-in credentials (Firebase Authentication)</li>
+    <li>Your account profile (name, email, avatar, and optional spoken languages) and sign-in credentials (Firebase Authentication)</li>
     <li>Your exercise history, streaks, quests, body metrics, and snack and water tracking logs</li>
     <li>Group sports sessions you hosted (including field positions and waiting lists) and your private attendance statistics</li>
     <li>All Play Discovery records associated with your account: active or paused player presence (<code>play_presence</code>), server-only snapped coordinates (<code>play_presence_private</code>), 18+ and photo consent records, and match state documents; pending Play/Wave signals are withdrawn or expired and active matches are closed</li>
@@ -144,7 +144,7 @@
     </thead>
     <tbody>
       <tr>
-        <td>Account profile (name, email, avatar)</td>
+        <td>Account profile (name, email, avatar, optional spoken languages)</td>
         <td>Deleted immediately on in-app account deletion (or within 30 days of emailed request)</td>
         <td>Necessary to provide core account and profile features</td>
       </tr>
@@ -169,9 +169,9 @@
         <td>Opt-in broadcast showing other eligible users only a user-chosen blurred circle (1, 2, or 5 km), area label, travel radius (1–25 km), and coarse distance band while keeping your placed pin server-only (<code>play_presence_private</code>)</td>
       </tr>
       <tr>
-        <td>Play Discovery signals &amp; midpoint venue cache (<code>play_signals</code> / <code>venue_suggestions_cache</code>)</td>
-        <td>Pending signals and counter-proposals expire after up to 7 days (24-hour cooldown after decline) and are withdrawn/anonymized on account deletion; server midpoint area cache is short-lived</td>
-        <td>Deliver Play/Wave match invitations, time-slot counters, rate limits, and optional post-match midpoint suggestions without exposing coordinates</td>
+        <td>Play Discovery signals, midpoint venue cache &amp; district label cache (<code>play_signals</code> / <code>venue_suggestions_cache</code> / <code>area_label_cache</code>)</td>
+        <td>Pending signals and counter-proposals expire after up to 7 days (24-hour cooldown after decline) and are withdrawn/anonymized on account deletion; server midpoint area cache is short-lived; shared server-only district label cache (<code>area_label_cache</code>, keyed by blurred <code>geohash5</code> cell without user IDs) expires after 30 days</td>
+        <td>Deliver Play/Wave match invitations, time-slot counters, rate limits, optional post-match midpoint suggestions, and localized district labels without exposing coordinates</td>
       </tr>
       <tr>
         <td>Nearby Open Games &amp; Map Picker device location</td>
@@ -229,8 +229,8 @@
 
 <h2>2. Data We Collect</h2>
 <ul>
-  <li><strong>Account information:</strong> name, email address, and optional profile photo from Google Sign-In, Apple Sign-In, or email/password registration, plus optional date of birth if entered on your profile.</li>
-  <li><strong>App activity:</strong> exercises completed, streaks, quests, sport skill levels, language preferences, ratings given and received, group session participation, attendance records, and related timestamps.</li>
+  <li><strong>Account information:</strong> name, email address, optional profile photo from Google Sign-In, Apple Sign-In, or email/password registration, optional date of birth if entered on your profile, and optional <strong>spoken languages</strong> (up to 5 languages you choose in profile settings).</li>
+  <li><strong>App activity:</strong> exercises completed, streaks, quests, sport skill levels, app language and optional spoken language preferences, ratings given and received, group session participation, attendance records, and related timestamps.</li>
   <li><strong>Health and fitness information:</strong> snack logs, water intake tracking, movement activity, optional height/weight metrics, and habit progress data you choose to enter.</li>
   <li><strong>Location data (approximate, opt-in temporary broadcast, or manual pin):</strong>
     <ul>
@@ -239,7 +239,7 @@
       <li><strong>Map Picker (creating or editing a game/location):</strong> from app version <strong>1.3.0 (December 2026)</strong>, uses optional approximate location (never background location or precise location on Android) or a manual pin / place search; earlier versions only used precise location transiently in the Map Picker when the user tapped <strong>"Use my current location"</strong>. Only the final venue you confirm for a game is saved on that game.</li>
     </ul>
   </li>
-  <li><strong>Play Discovery &amp; Messages records:</strong> your opt-in sports, availability windows (up to 7 days), travel radius and blur radius choice, match styles, server-recorded 18+ eligibility confirmation (from profile date of birth or explicit self-declaration), Photo Consent status (off by default), Play (and legacy Wave) proposals and counter-slots, mutual match connections, unified Messages inbox threads (match chats, game proposal cards, group game chats, and Play requests), and block or safety report actions.</li>
+  <li><strong>Play Discovery &amp; Messages records:</strong> your opt-in sports, optional spoken languages (up to 5, optionally prefilled from your profile when you Go live), availability windows (up to 7 days), travel radius and blur radius choice, match styles, server-recorded 18+ eligibility confirmation (from profile date of birth or explicit self-declaration), Photo Consent status (off by default), Play (and legacy Wave) proposals and counter-slots, mutual match connections, unified Messages inbox threads (match chats, game proposal cards, group game chats, and Play requests), and block or safety report actions.</li>
   <li><strong>Coaching &amp; trainer records:</strong> trainer profile details, blurred/coarse public area, private address/coordinates in <code>trainer_private</code>, trainer application snapshots and review decisions, optional uploaded qualification certificates and ID document photos (with explicit consent; government ID numbers are never collected or stored), coaching booking requests, in-booking chat messages, and completed-session reviews.</li>
   <li><strong>Device and diagnostic data:</strong> push notification tokens (FCM), server function diagnostic logs, and support or safety report submissions you send us.</li>
   <li><strong>Support communications:</strong> information and attachments you submit through in-app reporting/support or by email when contacting support.</li>
@@ -262,10 +262,11 @@
 <p>We do not sell, rent, or trade your personal data to third parties or share personal data with third-party ad networks. We share data only as necessary to run the app:</p>
 <ul>
   <li><strong>Google Firebase (service provider)</strong> — Authentication, Cloud Firestore, Cloud Functions, Cloud Storage, Cloud Messaging (push notifications), and Remote Config.</li>
+  <li><strong>Geoapify GmbH (EU service provider)</strong> — server-side reverse-geocoding (<code>https://api-eu.geoapify.com</code>) invoked only for the blurred Play Discovery circle center (never raw pins, user IDs, names, or addresses) to resolve a coarse district/city name.</li>
   <li><strong>Other signed-in SitBit users (feature-scoped visibility only):</strong>
     <ul>
       <li><strong>Group games &amp; rankings:</strong> game participants can see your display name, game chat messages, and Match Points / reliability tier badge (without exposing detailed attendance logs).</li>
-      <li><strong>Play Discovery ("Find players"):</strong> only when you opt in to Go live, eligible adult users in overlapping coarse search cells see your allowlisted card (display name, sports, skill level, languages, blurred area circle of <code>1</code>/<code>2</code>/<code>5 km</code>, coarse area label, distance band, and profile photo <em>only</em> if Photo Consent is enabled; coordinates are never shared). Direct match chat opens in the Messages inbox only after a mutual match.</li>
+      <li><strong>Play Discovery ("Find players"):</strong> only when you opt in to Go live, eligible adult users in overlapping coarse search cells see your allowlisted card (display name, sports, skill level, optional spoken languages, blurred area circle of <code>1</code>/<code>2</code>/<code>5 km</code>, coarse district/area label, distance band, and profile photo <em>only</em> if Photo Consent is enabled; coordinates are never shared). Direct match chat opens in the Messages inbox only after a mutual match. Additionally, the optional spoken languages you add in profile settings are shown on your public player profile.</li>
       <li><strong>1-on-1 Coaching:</strong> public trainer profiles display coarse/blurred area only; a trainer's exact meeting-point address and coordinates are shared only with the booked trainee while the in-person booking is in <code>accepted</code> status, and are scrubbed once it finishes or is cancelled.</li>
     </ul>
   </li>
@@ -276,6 +277,8 @@
 <p>SitBit uses Google / Firebase services (including Google Cloud / Gemini API via Cloud Functions for optional AI Coach text generation):</p>
 <ul>
   <li><strong>AI Coach prompt data (<code>generateCoachText</code>):</strong> when optional AI Coach rephrasing runs for a signed-in user, SitBit sends only a short structured payload to our Cloud Function and Google's Gemini API: first display name (<code>firstName</code>, derived from your display name's first token or fallback name), activity metrics (<code>breaksToday</code>, <code>currentStreak</code>, <code>currentLevel</code>, <code>minutesSinceLastBreak</code>, <code>hourOfDay</code>, <code>gamesPlayedThisWeek</code>), tip <code>category</code>, requested app <code>language</code>, optional <code>bypassCache</code> flag, and the short local suggestion text (<code>localMessage</code>). Your email address, location coordinates, snack/hydration logs, and chat messages are never sent.</li>
+  <li><strong>Geoapify GmbH (EU, reverse-geocoding for Find players district labels):</strong> when you publish an opt-in Go live card in Find players, SitBit's Cloud Function sends <strong>only the server-blurred area center</strong> (<code>cloakCenter</code>, rounded and offset from your pin) and language code (<code>en</code>/<code>de</code>) to Geoapify's EU endpoint (<code>https://api-eu.geoapify.com</code>) solely to look up a localized district or city name, which is cached without user identifiers in server-only <code>area_label_cache</code> for 30 days. Your exact map pin, street address, display name, and user ID are never sent to Geoapify.</li>
+  <li><a href="https://www.geoapify.com/privacy-policy" target="_blank" rel="noopener noreferrer">Geoapify Privacy Policy</a></li>
   <li><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">Firebase Privacy &amp; Security</a></li>
   <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a></li>
   <li><a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer">Google Terms of Service</a></li>
@@ -285,7 +288,7 @@
 <p>SitBit requests location access <strong>only in the foreground</strong> while you use location-powered features and <strong>never collects background location</strong> (<code>ACCESS_BACKGROUND_LOCATION</code>). From app version <strong>1.3.0 (December 2026)</strong>, SitBit also no longer requests precise location on Android (<code>ACCESS_FINE_LOCATION</code> and location foreground services have been removed); earlier versions only used it transiently in the Map Picker when the user tapped <strong>"Use my current location"</strong>.</p>
 <ul>
   <li><strong>Nearby Open Games &amp; City Detection:</strong> uses optional foreground approximate location (or manual city/district search) in real time without storing your personal location history.</li>
-  <li><strong>Play Discovery ("Find players"):</strong> turned off by default and strictly opt-in. You place a pin, search a city/area, or tap optional approximate current location. That point stays strictly in server-only <code>play_presence_private</code> (never sent to other users), while <code>play_presence</code> stores your coarse cells and a deterministic blurred circle center (<code>1 km</code>, <code>2 km</code>, or <code>5 km</code> selectable by you), sanitized <code>areaLabel</code>, and distance band for up to <strong>7 days</strong> across your 1–3 chosen availability windows — until your last scheduled window ends, you tap Pause, moderation removes the card, or you delete your account. When matched players use <strong>Set up game</strong>, the server can return coarse midpoint venue areas without revealing either player's coordinates.</li>
+  <li><strong>Play Discovery ("Find players"):</strong> turned off by default and strictly opt-in. You place a pin, search a city/area, or tap optional approximate current location. That point stays strictly in server-only <code>play_presence_private</code> (never sent to other users), while <code>play_presence</code> stores your coarse cells and a deterministic blurred circle center (<code>1 km</code>, <code>2 km</code>, or <code>5 km</code> selectable by you), server-derived coarse district/city <code>areaLabel</code> (looked up from the blurred circle center via Geoapify EU and cached cleanly in <code>area_label_cache</code> for 30 days), and distance band for up to <strong>7 days</strong> across your 1–3 chosen availability windows — until your last scheduled window ends, you tap Pause, moderation removes the card, or you delete your account. When matched players use <strong>Set up game</strong>, the server can return coarse midpoint venue areas without revealing either player's coordinates.</li>
   <li><strong>Map Picker (creating or editing a game/location):</strong> from app version <strong>1.3.0 (December 2026)</strong>, uses optional foreground approximate location or a manual pin / place search; earlier versions only used precise location transiently in the Map Picker when the user tapped <strong>"Use my current location"</strong>.</li>
   <li><strong>Manual fallback &amp; revocation:</strong> you can search for a city or district manually or place a pin without granting location permission, and you can revoke location permission anytime in your device settings while keeping all non-location SitBit features available.</li>
 </ul>
