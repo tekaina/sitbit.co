@@ -84,10 +84,10 @@
 <body>
 
 <h1>SitBit Privacy Policy</h1>
-<p><strong>Last updated: December 15, 2026</strong></p>
+<p><strong>Last updated: December 16, 2026</strong></p>
 
 <div class="section-box">
-  <p><strong>SitBit</strong> is a habit-building and active community app for adults who spend long hours sitting. It helps users build healthier routines with desk exercises, movement reminders, snack tracking, streaks, quests, group sports sessions, opt-in Play Discovery ("Players Nearby"), and 1-on-1 sports coaching.</p>
+  <p><strong>SitBit</strong> is a habit-building and active community app for adults who spend long hours sitting. It helps users build healthier routines with desk exercises, movement reminders, snack tracking, streaks, quests, group sports sessions, opt-in Play Discovery ("Find players" / "Players"), and 1-on-1 sports coaching.</p>
   <p><strong>Developer:</strong> TekainaM &nbsp;|&nbsp; <strong>Contact:</strong> <a href="mailto:support@sitbit.co">support@sitbit.co</a></p>
 </div>
 
@@ -117,7 +117,7 @@
 
   <h3>What gets anonymized ("Former player"):</h3>
   <ul>
-    <li>Messages you previously sent in <strong>group game chats</strong> and <strong>Play Discovery match chats</strong>, as well as sender snapshots on outbound Play/Wave signals, remain visible only to keep other participants' existing threads coherent, with your sender name replaced by <strong>"Former player"</strong> and your profile photo removed.</li>
+    <li>Messages you previously sent in <strong>group game chats</strong> and the unified <strong>Messages</strong> inbox (including <strong>Play Discovery match chats</strong> and game proposal threads), as well as sender snapshots on outbound Play/Wave signals, remain visible only to keep other participants' existing threads coherent, with your sender name replaced by <strong>"Former player"</strong> (localized e.g. <strong>"Ehemalige Person"</strong> in German) and your profile photo removed.</li>
   </ul>
 
   <h3>Deletion timeline:</h3>
@@ -159,23 +159,23 @@
         <td>Organizer game management and fair attendance reliability</td>
       </tr>
       <tr>
-        <td>Group game chat &amp; Play Discovery match chat messages</td>
-        <td>Group game chat becomes read-only 7 days after session end and is scheduled for cleanup 30 days after session end; Play Discovery match threads expire after 14 days of inactivity (30 days if linked to a game); sent messages are anonymized to <strong>"Former player"</strong> on account deletion</td>
+        <td>Group game chat &amp; Messages inbox threads (match chats &amp; game proposal cards)</td>
+        <td>Group game chat becomes read-only 7 days after session end and is scheduled for cleanup 30 days after session end; Play Discovery match threads expire after 14 days of inactivity (30 days if linked to a game); sent messages are anonymized to <strong>"Former player"</strong> ("Ehemalige Person") on account deletion</td>
         <td>In-game and post-match coordination while limiting long-term chat storage</td>
       </tr>
       <tr>
-        <td>Play Discovery availability &amp; coarse location (<code>play_presence</code> / <code>play_presence_private</code>)</td>
-        <td>Up to 2 to 24 hours (selected availability window), or cleared immediately when you pause, expire, are hidden by moderation, or delete your account</td>
-        <td>Opt-in broadcast of nearby sports availability via a coarse ~5 km &times; 5 km grid cell and area label without exposing coordinates to other users</td>
+        <td>Play Discovery availability &amp; cloaked area (<code>play_presence</code> / <code>play_presence_private</code>)</td>
+        <td>Up to <strong>7 days</strong> across the 1–3 availability windows you choose, until your last scheduled window ends, you pause Go live, moderation removes the card, or you delete your account</td>
+        <td>Opt-in broadcast showing other eligible users only a user-chosen blurred circle (1, 2, or 5 km), area label, travel radius (1–25 km), and coarse distance band while keeping your placed pin server-only (<code>play_presence_private</code>)</td>
       </tr>
       <tr>
-        <td>Play Discovery signals (<code>play_signals</code>)</td>
-        <td>Up to 7 days (24-hour cooldown after decline); withdrawn and anonymized (<strong>"Former player"</strong>) on account deletion</td>
-        <td>Deliver Wave/Play match invitations and enforce anti-spam rate limits</td>
+        <td>Play Discovery signals &amp; midpoint venue cache (<code>play_signals</code> / <code>venue_suggestions_cache</code>)</td>
+        <td>Pending signals and counter-proposals expire after up to 7 days (24-hour cooldown after decline) and are withdrawn/anonymized on account deletion; server midpoint area cache is short-lived</td>
+        <td>Deliver Play/Wave match invitations, time-slot counters, rate limits, and optional post-match midpoint suggestions without exposing coordinates</td>
       </tr>
       <tr>
         <td>Nearby Open Games &amp; Map Picker device location</td>
-        <td>Foreground approximate location used in memory only for nearby games/city detection; precise location used only transiently in memory when you explicitly tap "Use my current location" in the Map Picker (never collected in the background)</td>
+        <td>From app version <strong>1.3.0 (December 2026)</strong>, SitBit no longer requests precise location on Android; earlier versions only used it transiently in memory in the Map Picker when you tapped "Use my current location". Optional foreground approximate location, city/area search, or a manual map pin is used only in memory when requested (never in the background)</td>
         <td>Center nearby open games or help select a game venue; only the final game venue you choose is stored on that game</td>
       </tr>
       <tr>
@@ -232,14 +232,14 @@
   <li><strong>Account information:</strong> name, email address, and optional profile photo from Google Sign-In, Apple Sign-In, or email/password registration, plus optional date of birth if entered on your profile.</li>
   <li><strong>App activity:</strong> exercises completed, streaks, quests, sport skill levels, language preferences, ratings given and received, group session participation, attendance records, and related timestamps.</li>
   <li><strong>Health and fitness information:</strong> snack logs, water intake tracking, movement activity, optional height/weight metrics, and habit progress data you choose to enter.</li>
-  <li><strong>Location data (coarse, opt-in temporary broadcast, or transient map action):</strong>
+  <li><strong>Location data (approximate, opt-in temporary broadcast, or manual pin):</strong>
     <ul>
-      <li><strong>Nearby Open Games &amp; city selection:</strong> foreground approximate location (only while actively using those screens) or manual city/area search. SitBit never collects location in the background.</li>
-      <li><strong>Play Discovery ("Players Nearby"):</strong> strictly opt-in (off by default). When you choose to Go Live, SitBit uses foreground approximate location or manual area entry, snaps coordinates to a coarse ~0.01&deg; grid, and stores a coarse district/city cell (<code>geohash5</code>) and area label in <code>play_presence</code> (with snapped coordinates stored only in server-private <code>play_presence_private</code>) for your chosen window of <strong>2 to 24 hours</strong> until you pause, expire, or delete your account. Exact or snapped coordinates are never sent to other users' devices.</li>
-      <li><strong>Map Picker (creating or editing a game/location):</strong> precise device location is used <strong>only transiently</strong> on your device in memory and <strong>only</strong> if you explicitly tap <strong>"Use my current location"</strong>. SitBit does not track or store your continuous precise location; only the final venue location you confirm for a game is saved on that game.</li>
+      <li><strong>No precise location on Android from version 1.3.0 (December 2026):</strong> From app version <strong>1.3.0 (December 2026)</strong>, SitBit no longer requests precise location on Android (<code>ACCESS_FINE_LOCATION</code> and foreground location services have been removed); earlier versions only used it transiently in the Map Picker when the user tapped <strong>"Use my current location"</strong>. Nearby Open Games, Find players, and Map Picker use <strong>optional approximate location</strong>, a city/area search, or a manual map pin placed by you — only in the foreground when requested.</li>
+      <li><strong>Play Discovery ("Find players"):</strong> strictly opt-in (off by default). When you choose to Go live, you place an approximate pin, search a city/area, or tap optional approximate current location, choose 1–3 availability windows (up to <strong>7 days</strong> ahead), match styles, travel radius (<code>1</code>–<code>25 km</code>), and blur circle size (<code>1 km</code>, <code>2 km</code>, or <code>5 km</code>). Your pin stays strictly server-only in <code>play_presence_private</code> and is never sent to other users; nearby players see only a blurred area circle, coarse distance range, and (after a mutual match) optional server-computed midpoint venue areas for scheduling a game.</li>
+      <li><strong>Map Picker (creating or editing a game/location):</strong> from app version <strong>1.3.0 (December 2026)</strong>, uses optional approximate location (never background location or precise location on Android) or a manual pin / place search; earlier versions only used precise location transiently in the Map Picker when the user tapped <strong>"Use my current location"</strong>. Only the final venue you confirm for a game is saved on that game.</li>
     </ul>
   </li>
-  <li><strong>Play Discovery records:</strong> your opt-in sports, play window, availability status, server-recorded 18+ eligibility confirmation (from profile date of birth or explicit self-declaration), Photo Consent status (off by default), Wave/Play signals, mutual match connections, match-only chat messages, and block or safety report actions.</li>
+  <li><strong>Play Discovery &amp; Messages records:</strong> your opt-in sports, availability windows (up to 7 days), travel radius and blur radius choice, match styles, server-recorded 18+ eligibility confirmation (from profile date of birth or explicit self-declaration), Photo Consent status (off by default), Play (and legacy Wave) proposals and counter-slots, mutual match connections, unified Messages inbox threads (match chats, game proposal cards, group game chats, and Play requests), and block or safety report actions.</li>
   <li><strong>Coaching &amp; trainer records:</strong> trainer profile details, blurred/coarse public area, private address/coordinates in <code>trainer_private</code>, trainer application snapshots and review decisions, optional uploaded qualification certificates and ID document photos (with explicit consent; government ID numbers are never collected or stored), coaching booking requests, in-booking chat messages, and completed-session reviews.</li>
   <li><strong>Device and diagnostic data:</strong> push notification tokens (FCM), server function diagnostic logs, and support or safety report submissions you send us.</li>
   <li><strong>Support communications:</strong> information and attachments you submit through in-app reporting/support or by email when contacting support.</li>
@@ -265,7 +265,7 @@
   <li><strong>Other signed-in SitBit users (feature-scoped visibility only):</strong>
     <ul>
       <li><strong>Group games &amp; rankings:</strong> game participants can see your display name, game chat messages, and Match Points / reliability tier badge (without exposing detailed attendance logs).</li>
-      <li><strong>Play Discovery ("Players Nearby"):</strong> only when you opt in to Go Live, eligible adult users in nearby coarse grid cells see your allowlisted card (display name, sports, skill level, languages, coarse area label, distance band, and profile photo <em>only</em> if Photo Consent is enabled; coordinates are never shared). Direct chat opens only after a mutual match.</li>
+      <li><strong>Play Discovery ("Find players"):</strong> only when you opt in to Go live, eligible adult users in overlapping coarse search cells see your allowlisted card (display name, sports, skill level, languages, blurred area circle of <code>1</code>/<code>2</code>/<code>5 km</code>, coarse area label, distance band, and profile photo <em>only</em> if Photo Consent is enabled; coordinates are never shared). Direct match chat opens in the Messages inbox only after a mutual match.</li>
       <li><strong>1-on-1 Coaching:</strong> public trainer profiles display coarse/blurred area only; a trainer's exact meeting-point address and coordinates are shared only with the booked trainee while the in-person booking is in <code>accepted</code> status, and are scrubbed once it finishes or is cancelled.</li>
     </ul>
   </li>
@@ -275,27 +275,28 @@
 <h2>5. Third-Party Services</h2>
 <p>SitBit uses Google / Firebase services (including Google Cloud / Gemini API via Cloud Functions for optional AI Coach text generation):</p>
 <ul>
+  <li><strong>AI Coach prompt data (<code>generateCoachText</code>):</strong> when optional AI Coach rephrasing runs for a signed-in user, SitBit sends only a short structured payload to our Cloud Function and Google's Gemini API: first display name (<code>firstName</code>, derived from your display name's first token or fallback name), activity metrics (<code>breaksToday</code>, <code>currentStreak</code>, <code>currentLevel</code>, <code>minutesSinceLastBreak</code>, <code>hourOfDay</code>, <code>gamesPlayedThisWeek</code>), tip <code>category</code>, requested app <code>language</code>, optional <code>bypassCache</code> flag, and the short local suggestion text (<code>localMessage</code>). Your email address, location coordinates, snack/hydration logs, and chat messages are never sent.</li>
   <li><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">Firebase Privacy &amp; Security</a></li>
   <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a></li>
   <li><a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer">Google Terms of Service</a></li>
 </ul>
 
 <h2>6. Location Permissions &amp; Location Storage</h2>
-<p>SitBit requests location access <strong>only in the foreground</strong> while you use location-powered features and <strong>never collects background location</strong> (<code>ACCESS_BACKGROUND_LOCATION</code> and background location services are not used).</p>
+<p>SitBit requests location access <strong>only in the foreground</strong> while you use location-powered features and <strong>never collects background location</strong> (<code>ACCESS_BACKGROUND_LOCATION</code>). From app version <strong>1.3.0 (December 2026)</strong>, SitBit also no longer requests precise location on Android (<code>ACCESS_FINE_LOCATION</code> and location foreground services have been removed); earlier versions only used it transiently in the Map Picker when the user tapped <strong>"Use my current location"</strong>.</p>
 <ul>
-  <li><strong>Nearby Open Games &amp; City Detection:</strong> uses foreground approximate location (or manual city/district search) in real time without storing your personal location history.</li>
-  <li><strong>Play Discovery ("Players Nearby"):</strong> turned off by default and strictly opt-in. Your coarse location is saved in <code>play_presence</code> as a coarse district cell (<code>geohash5</code>), sanitized <code>areaLabel</code>, and <code>distanceBand</code> (with snapped coordinates stored separately in server-only <code>play_presence_private</code> that no other user can read) for <strong>up to 2 to 24 hours</strong> depending on your selected availability window, until you tap Pause, your window expires (enforced every 15 minutes and by database TTL), moderation removes the card, or you delete your account.</li>
-  <li><strong>Map Picker (creating or editing a game/location):</strong> uses precise device location <strong>only transiently</strong> in memory and <strong>only</strong> if you tap <strong>"Use my current location"</strong>.</li>
-  <li><strong>Manual fallback &amp; revocation:</strong> you can search for a city or district manually without granting GPS permission, and you can revoke location permission anytime in your device settings while keeping all non-location SitBit features available.</li>
+  <li><strong>Nearby Open Games &amp; City Detection:</strong> uses optional foreground approximate location (or manual city/district search) in real time without storing your personal location history.</li>
+  <li><strong>Play Discovery ("Find players"):</strong> turned off by default and strictly opt-in. You place a pin, search a city/area, or tap optional approximate current location. That point stays strictly in server-only <code>play_presence_private</code> (never sent to other users), while <code>play_presence</code> stores your coarse cells and a deterministic blurred circle center (<code>1 km</code>, <code>2 km</code>, or <code>5 km</code> selectable by you), sanitized <code>areaLabel</code>, and distance band for up to <strong>7 days</strong> across your 1–3 chosen availability windows — until your last scheduled window ends, you tap Pause, moderation removes the card, or you delete your account. When matched players use <strong>Set up game</strong>, the server can return coarse midpoint venue areas without revealing either player's coordinates.</li>
+  <li><strong>Map Picker (creating or editing a game/location):</strong> from app version <strong>1.3.0 (December 2026)</strong>, uses optional foreground approximate location or a manual pin / place search; earlier versions only used precise location transiently in the Map Picker when the user tapped <strong>"Use my current location"</strong>.</li>
+  <li><strong>Manual fallback &amp; revocation:</strong> you can search for a city or district manually or place a pin without granting location permission, and you can revoke location permission anytime in your device settings while keeping all non-location SitBit features available.</li>
 </ul>
 
-<h2>7. Play Discovery ("Players Nearby")</h2>
+<h2>7. Play Discovery ("Find players")</h2>
 <ul>
   <li><strong>Opt-in by default &amp; 18+ restriction:</strong> Play Discovery is off by default and strictly limited to signed-in adults aged <strong>18+</strong>. Before your first broadcast or feed browse, SitBit verifies 18+ eligibility from your profile date of birth (if provided) or a server-recorded 18+ self-declaration, and requires verified email for email/password accounts. Known underage accounts are blocked.</li>
   <li><strong>Optional Photo Consent:</strong> Displaying your profile photo on a Play Discovery card requires your separate <strong>Photo Consent</strong> toggle (<strong>off by default</strong>); otherwise, only your initials are shown. You can disable Photo Consent or pause your card anytime.</li>
-  <li><strong>Signals &amp; match-only chat:</strong> Players cannot send unsolicited free-text direct messages before matching. You can send rate-limited <strong>Wave</strong> or <strong>Play</strong> signals; 1-on-1 match chat unlocks only after a mutual match (Wave + Play/Wave back) and allows per-thread muting and message removal. Creating a game directly from a match pre-fills the game for that matched pair only.</li>
+  <li><strong>Play proposals, counters &amp; unified Messages inbox:</strong> Players cannot send unsolicited free-text direct messages before matching. You can send rate-limited <strong>Play</strong> proposals (with sport and suggested slot) and receive accept, decline, or counter-slot responses (up to 2 counters; legacy Wave support remains compatible for existing app builds). 1-on-1 match chat, game proposal cards, group game chats, and Play requests appear in the unified <strong>Messages</strong> inbox and unlock only after a mutual match, with per-thread muting and message removal. Creating a game directly from a match pre-fills the game for that matched pair only.</li>
   <li><strong>Blocks, reports &amp; automated safety:</strong> You can block or report any player card or match at any time. Blocking prevents discovery visibility, signals, invites, and match messaging in both directions. When <strong>3 unique reporters</strong> (or <strong>2</strong> for high-severity reports) report an active card or match, SitBit can automatically hide the presence card or close the match pending moderator review. Administrators can also remove a card or close a match after reviewing a report.</li>
-  <li><strong>Retention &amp; deletion:</strong> Presence cards expire in 2–24 hours; pending signals expire in 7 days (24-hour decline cooldown); unlinked matches expire after 14 days of inactivity (30 days if linked to a game). Server analytics are limited to non-personal daily aggregate counters (zero user IDs). Account deletion immediately removes presence, private coordinates, consents, and match states, withdraws/anonymizes signals, closes active matches, and overwrites your sent match messages with <strong>"Former player"</strong>.</li>
+  <li><strong>Retention &amp; deletion:</strong> Presence broadcasts cover 1–3 availability windows up to <strong>7 days</strong> and expire when your last window ends or you pause Go live; pending signals expire in up to 7 days (24-hour decline cooldown); unlinked matches expire after 14 days of inactivity (30 days if linked to a game). Server analytics are limited to non-personal daily aggregate counters (zero user IDs). Account deletion immediately removes presence, private coordinates, consents, and match states, withdraws/anonymizes signals, closes active matches, and overwrites your sent match/Messages inbox messages with <strong>"Former player"</strong> (or localized equivalent such as <strong>"Ehemalige Person"</strong>).</li>
 </ul>
 
 <h2>8. Coaching &amp; Trainer Records</h2>
