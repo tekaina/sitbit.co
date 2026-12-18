@@ -1,20 +1,20 @@
-# sitbit.co
+# nosit.app
 
-Landing page + Android App Links verification for **SitBit** (`co.sitbit.sitbit`).
+Landing page + Android App Links verification for **NoSit** (`co.sitbit.sitbit`).
 
-Hosted via GitHub Pages at [https://sitbit.co](https://sitbit.co)
+Hosted via GitHub Pages at [https://nosit.app](https://nosit.app) (with deferred `CNAME` cutover from `sitbit.co`).
 
 ## Setup Checklist
 
 - [ ] Replace `REPLACE_WITH_YOUR_RELEASE_SHA256_FINGERPRINT` in `.well-known/assetlinks.json`
-- [ ] Replace `REPLACE_WITH_YOUR_DEBUG_SHA256_FINGERPRINT` in `.well-known/assetlinks.json`  
+- [ ] Replace `REPLACE_WITH_YOUR_DEBUG_SHA256_FINGERPRINT` in `.well-known/assetlinks.json`
 - [ ] Enable GitHub Pages: Settings → Pages → Branch: main
-- [ ] Point GoDaddy DNS to GitHub Pages (see below)
-- [ ] Verify: `https://sitbit.co/.well-known/assetlinks.json` loads correctly
+- [ ] Switch `CNAME` from `sitbit.co` to `nosit.app` once DNS & redirect are ready
+- [ ] Verify: `https://nosit.app/.well-known/assetlinks.json` loads correctly
 
-## GoDaddy DNS Setup
+## DNS Setup
 
-In GoDaddy DNS settings for `sitbit.co`, add these records:
+In DNS settings for `nosit.app`, add these records:
 
 | Type  | Name | Value                  | TTL  |
 |-------|------|------------------------|------|
@@ -27,4 +27,4 @@ In GoDaddy DNS settings for `sitbit.co`, add these records:
 ## Verify assetlinks.json
 
 After deploy, test at:
-https://digitalassetlinks.googleapis.com/v1/statements:list?source.web.site=https://sitbit.co&relation=delegate_permission/common.handle_all_urls
+https://digitalassetlinks.googleapis.com/v1/statements:list?source.web.site=https://nosit.app&relation=delegate_permission/common.handle_all_urls
