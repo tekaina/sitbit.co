@@ -80,12 +80,37 @@
     a { color: #1a73e8; text-decoration: none; }
     a:hover { text-decoration: underline; }
     .muted { color: #6b7280; font-size: 14px; }
+    .lang-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px; }
+    .lang-nav a {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #f0f7ff;
+      border: 1px solid #bdd9f7;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .rtl { direction: rtl; text-align: right; }
+    .rtl h2 { border-left: none; border-right: 4px solid #1a73e8; padding-left: 0; padding-right: 12px; }
+    .rtl ul, .rtl ol { padding-left: 0; padding-right: 22px; }
+    @media (max-width: 600px) {
+      body { margin: 12px auto; padding: 14px; }
+      table { display: block; overflow-x: auto; font-size: 14px; }
+      h1 { font-size: 24px; }
+    }
   </style>
 </head>
 <body>
 
 <h1>NoSit Privacy Policy</h1>
-<p><strong>Last updated: December 20, 2026 (App version 1.6.0)</strong></p>
+<p><strong>Last updated: December 23, 2026 (App version 1.9.3)</strong></p>
+<nav class="lang-nav" aria-label="Language sections">
+  <a href="#en">English</a>
+  <a href="#de">Deutsch</a>
+  <a href="#ar">العربية</a>
+  <a href="#delete-account">Delete account</a>
+</nav>
+<div id="en"></div>
 
 <div class="section-box">
   <p><strong>NoSit</strong> is a habit-building and active community app for adults who spend long hours sitting. It helps users build healthier routines with desk exercises, movement reminders, snack tracking, streaks, quests, group sports sessions, opt-in Play Discovery ("Find players" / "Players"), and 1-on-1 sports coaching.</p>
@@ -114,6 +139,7 @@
     <li>All Play Discovery records associated with your account: active or paused player presence (<code>play_presence</code>), server-only snapped coordinates (<code>play_presence_private</code>), 18+ and photo consent records, and match state documents; pending Play/Wave signals are withdrawn or expired and active matches are closed</li>
     <li>Coaching trainer private records (private street address/location secrets, verification metadata, application drafts, and terms records), trainer applications (<code>versions</code> and <code>decisions</code>), and uploaded verification/profile/media/support storage files via our server-side deletion cleanup pipeline; any public trainer profile is immediately deactivated (<code>isActive: false</code>) so it can no longer be booked</li>
     <li>Your blocked-user lists, push notification tokens, in-app notification records, and local app storage on your device</li>
+    <li>Optional player identity verification documents (<code>identity_verification/**</code>) and staged uploads are deleted immediately via our server-side cleanup pipeline when you delete your account or withdraw a pending request</li>
   </ul>
 
   <h3>What gets anonymized ("Former player"):</h3>
@@ -193,6 +219,16 @@
         <td>Coaching ID &amp; credential verification images (optional)</td>
         <td>ID document images targeted for automated purge 30 days after verification decision, or immediately upon verification withdrawal or account deletion (government ID numbers are never stored)</td>
         <td>Optional identity/qualification verification while minimizing sensitive image storage</td>
+      </tr>
+      <tr>
+        <td>Optional Player Identity Verification (ID photos &amp; metadata, <code>identity_verifications</code>)</td>
+        <td>Staging upload deleted immediately on submission; submitted document images are stored privately in encrypted Google Cloud Storage (<code>US-EAST1</code>, United States) and <strong>automatically deleted within 7 days after the review decision</strong> (or <strong>immediately</strong> on withdraw, revoke, or account deletion). Minimal non-image metadata (status, document type, decision date, backend-only reviewer ID, preset reason code) is retained for abuse prevention and auditability.</td>
+        <td>Optional "Verified Player" badge via manual human review only (no selfie, no OCR, no face matching; max 3 submissions per 24 hours)</td>
+      </tr>
+      <tr>
+        <td>Crash reporting &amp; diagnostics (Firebase Crashlytics)</td>
+        <td>Release mobile builds only (disabled in debug &amp; web). Crash logs, diagnostic stack traces, Crashlytics installation ID, and a truncated SHA-256 hashed identifier (<code>u_&lt;16 hex&gt;</code>) retained per Firebase Crashlytics retention (90 days).</td>
+        <td>App stability &amp; bug resolution only; zero advertising use, <code>AD_ID</code> removed, no Google Analytics (<code>firebase_analytics</code>)</td>
       </tr>
       <tr>
         <td>Coaching bookings &amp; booking messages (<code>coaching_sessions</code>)</td>
@@ -323,6 +359,26 @@
   <li><strong>Bookings, private meeting point &amp; reviews:</strong> Booking requests, scheduling updates, and 1-to-1 booking messages in <code>coaching_sessions</code> are readable only by the participating trainee and trainer (direct client deletion is disabled to protect both parties' booking history). If a session is in-person and accepted, the trainer's exact meeting point is temporarily attached to that booking and automatically scrubbed when the session completes, is cancelled, declined, or marked no-show. Trainees may leave public reviews on completed bookings.</li>
 </ul>
 
+<h2 id="id-verification">8b. Optional Player Identity Verification (Verified Player Badge)</h2>
+<div class="section-box">
+  <p>You may voluntarily verify your identity to receive a <strong>"Verified Player"</strong> badge on your NoSit profile. If you choose to apply, you submit a photo of a government-issued ID document (passport, national ID card, or driver's licence; you may mask or cover your document number before uploading). We do <strong>not</strong> require a selfie and do <strong>not</strong> use automated face matching, OCR, or biometric processing &mdash; every request is reviewed <strong>manually</strong> by authorized NoSit staff only. Submissions are rate-limited to <strong>3 submissions per 24 hours</strong>.</p>
+  <ul>
+    <li><strong>Purpose &amp; legal basis:</strong> Trust, safety, and fraud prevention; processed strictly on your explicit consent (GDPR Art. 6(1)(a)), which you may withdraw at any time.</li>
+    <li><strong>Who can see images:</strong> Uploaded images cannot be viewed publicly and cannot be re-read even by your own device after upload. Access is restricted strictly to authorized NoSit reviewers (<code>owner</code> / <code>trainer_reviewer</code> with <code>apps.evidence</code> permission) via short-lived 5-minute signed URLs, with every document view recorded in an immutable audit log (<code>admin_audit</code>).</li>
+    <li><strong>Storage &amp; Cloud regions:</strong> Cloud Firestore and Cloud Functions operate in <strong><code>europe-west3</code> (Frankfurt, EU)</strong>. Firebase Cloud Storage (<code>fitdesk-prod-2026.firebasestorage.app</code>) is hosted in <strong>Google Cloud <code>US-EAST1</code> (United States)</strong> under Google Cloud contractual data-protection safeguards (Standard Contractual Clauses / EU-US Data Privacy Framework).</li>
+    <li><strong>Retention &amp; deletion:</strong> Staging uploads are deleted immediately on submit. Submitted document images are <strong>automatically deleted within 7 days after the review decision</strong> (by our daily scheduled purge), or <strong>immediately</strong> if you withdraw a pending request, if a badge is revoked, or if you delete your account. Only minimal non-image metadata (status, document type, decision date, backend-only reviewer ID, and preset reason code) is retained for abuse prevention and auditability.</li>
+  </ul>
+</div>
+
+<h2 id="crashlytics">8c. Crash Reporting &amp; Diagnostics (Firebase Crashlytics)</h2>
+<div class="section-box">
+  <p>In <strong>release mobile builds only</strong> (disabled in debug builds and on web), NoSit uses <strong>Firebase Crashlytics</strong> &mdash; <strong>without Google Analytics (<code>firebase_analytics</code>) and without advertising IDs</strong> &mdash; to receive crash logs and diagnostic stack traces solely to fix app stability issues.</p>
+  <ul>
+    <li><strong>Data sent:</strong> crash logs, diagnostic stack traces, the Firebase Crashlytics installation ID, and a one-way truncated SHA-256 hashed identifier (<code>u_&lt;16 hex&gt;</code>) rather than your raw account UID.</li>
+    <li><strong>Scrubbing &amp; no ads:</strong> Before transmission, NoSit scrubs email addresses, JWT/bearer tokens, phone numbers, and <code>identity_verification/</code> document paths. Crashlytics data is <strong>never</strong> used for advertising or tracking, and Android <code>AD_ID</code> permission is explicitly removed from the app manifest.</li>
+  </ul>
+</div>
+
 <h2>9. Data Security</h2>
 <p>We implement technical and organizational security measures including HTTPS/TLS encryption in transit, Firebase Authentication, Firebase App Check, strict server-enforced Firestore and Storage security rules, and server-only collections for sensitive coordinates and verification records. No electronic transmission or storage system is guaranteed 100% immune to risk.</p>
 
@@ -350,6 +406,46 @@
   <strong>Email:</strong> <a href="mailto:support@nosit.app">support@nosit.app</a><br>
   <strong>Response time:</strong> We aim to respond within 48 hours.
 </div>
+
+<section id="de" lang="de">
+  <hr style="margin: 36px 0; border: 0; border-top: 2px solid #e5e7eb;">
+  <h2>Deutsch &mdash; Identit&auml;tspr&uuml;fung &amp; Absturzberichte (1.9.3)</h2>
+  <div class="section-box">
+    <h3>Optionale Identit&auml;tspr&uuml;fung (Abzeichen &bdquo;Verifizierter Spieler&ldquo;)</h3>
+    <p>Du kannst deine Identit&auml;t freiwillig pr&uuml;fen lassen, um das Abzeichen &bdquo;Verifizierter Spieler&ldquo; zu erhalten. Daf&uuml;r l&auml;dst du ein Foto eines amtlichen Ausweisdokuments hoch (Reisepass, Personalausweis oder F&uuml;hrerschein; die Dokumentennummer kannst du vorher abdecken). Wir verlangen <strong>kein</strong> Selfie und setzen <strong>kein</strong> automatisches Gesichtsabgleichen, kein OCR und keine biometrischen Verfahren ein &mdash; jede Anfrage wird <strong>manuell</strong> durch autorisierte NoSit-Mitarbeitende gepr&uuml;ft (maximal <strong>3 Einreichungen pro 24 Stunden</strong>).</p>
+    <ul>
+      <li><strong>Zweck &amp; Rechtsgrundlage:</strong> Vertrauen, Sicherheit und Missbrauchspr&auml;vention auf Grundlage deiner ausdr&uuml;cklichen Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), jederzeit widerrufbar.</li>
+      <li><strong>Zugriff:</strong> Bilder sind weder &ouml;ffentlich noch nach dem Upload f&uuml;r dein eigenes Ger&auml;t erneut lesbar. Nur autorisierte Pr&uuml;fende (<code>owner</code> / <code>trainer_reviewer</code> mit Berechtigung <code>apps.evidence</code>) k&ouml;nnen sie &uuml;ber kurzlebige signierte URLs (5 Minuten) &ouml;ffnen; jeder Zugriff wird unver&auml;nderlich in <code>admin_audit</code> protokolliert.</li>
+      <li><strong>Speicherorte (Regionen):</strong> Cloud Firestore und Cloud Functions laufen in <strong><code>europe-west3</code> (Frankfurt, EU)</strong>. Firebase Cloud Storage (<code>fitdesk-prod-2026.firebasestorage.app</code>) liegt in <strong>Google Cloud <code>US-EAST1</code> (USA)</strong> unter vertraglichen Datenschutzgarantien von Google Cloud (Standardvertragsklauseln / EU-US Data Privacy Framework).</li>
+      <li><strong>L&ouml;schfristen:</strong> Tempor&auml;re Upload-Dateien werden beim Absenden sofort gel&ouml;scht. Eingereichte Dokumentbilder werden <strong>innerhalb von 7 Tagen nach der Entscheidung automatisch gel&ouml;scht</strong> &mdash; oder <strong>sofort</strong>, wenn du eine offene Anfrage zur&uuml;ckziehst, das Abzeichen entzogen wird oder du dein Konto l&ouml;schst. Gespeichert bleiben lediglich minimale Metadaten (Status, Dokumenttyp, Entscheidungsdatum, interne Pr&uuml;fer-ID und Grundcode).</li>
+    </ul>
+  </div>
+  <div class="section-box">
+    <h3>Absturzberichte &amp; Diagnosen (Firebase Crashlytics)</h3>
+    <p>Ausschließlich in <strong>Release-Mobilversionen</strong> (in Debug-Builds und im Web deaktiviert) nutzt NoSit <strong>Firebase Crashlytics</strong> &mdash; <strong>ohne Google Analytics und ohne Werbe-IDs</strong> &mdash; zur Fehlerbehebung und Stabilit&auml;tsverbesserung. &Uuml;bermittelt werden Absturzprotokolle, technische Diagnosedaten, die Crashlytics-Installations-ID sowie ausschließlich eine einseitig gek&uuml;rzte SHA-256-Hash-Kennung (<code>u_&lt;16 hex&gt;</code>). E-Mail-Adressen, Tokens, Telefonnummern und <code>identity_verification/</code>-Pfade werden vorab entfernt. Keine Nutzung f&uuml;r Werbung; die Android-Berechtigung <code>AD_ID</code> ist entfernt.</p>
+  </div>
+  <p class="muted">Kontakt f&uuml;r Datenschutz &amp; L&ouml;schanfragen: <a href="mailto:support@nosit.app">support@nosit.app</a></p>
+</section>
+
+<section id="ar" lang="ar" dir="rtl" class="rtl">
+  <hr style="margin: 36px 0; border: 0; border-top: 2px solid #e5e7eb;">
+  <h2>العربية &mdash; توثيق الهوية وتقارير الأعطال (1.9.3)</h2>
+  <div class="section-box">
+    <h3>التوثيق الاختياري للهوية (شارة &laquo;لاعب موثّق&raquo;)</h3>
+    <p>يمكنك توثيق هويتك اختياريًا للحصول على شارة &laquo;لاعب موثّق&raquo; في ملفك الشخصي على NoSit عبر رفع صورة لوثيقة هوية رسمية (جواز سفر، بطاقة هوية وطنية، أو رخصة قيادة؛ ويمكنك تغطية رقم الوثيقة قبل الرفع). لا نطلب صورة سيلفي ولا نستخدم مطابقة الوجوه الآلية أو تقنية OCR أو أي معالجة حيوية (بيومترية) &mdash; تتم مراجعة كل طلب <strong>يدويًا</strong> فقط من قبل فريق NoSit المعتمد (بحد أقصى <strong>3 طلبات كل 24 ساعة</strong>).</p>
+    <ul>
+      <li><strong>الغرض والأساس القانوني:</strong> تعزيز الثقة والأمان ومنع الاحتيال بناءً على موافقتك الصريحة مع إمكانية سحبها في أي وقت.</li>
+      <li><strong>من يمكنه رؤية الصور:</strong> الصور غير عامة ولا يمكن حتى لجهازك إعادة قراءتها بعد الرفع. يقتصر الوصول على المراجعين المعتمدين فقط عبر روابط مؤقتة لمدة 5 دقائق، مع تسجيل كل عملية عرض في سجل تدقيق غير قابل للتعديل (<code>admin_audit</code>).</li>
+      <li><strong>مناطق التخزين السحابي:</strong> تعمل Firestore وCloud Functions في <strong><code>europe-west3</code> (فرانكفورت، الاتحاد الأوروبي)</strong>. يُحفظ تخزين الصور Firebase Cloud Storage (<code>fitdesk-prod-2026.firebasestorage.app</code>) في <strong>Google Cloud <code>US-EAST1</code> (الولايات المتحدة)</strong> ضمن ضمانات حماية البيانات التعاقدية من Google Cloud.</li>
+      <li><strong>مدة الاحتفاظ والحذف:</strong> تُحذف ملفات الرفع المؤقتة فور الإرسال. وتُحذف صور الوثائق <strong>تلقائيًا خلال 7 أيام من صدور القرار</strong>، أو <strong>فورًا</strong> عند سحب الطلب أو إلغاء الشارة أو حذف الحساب. نحتفظ فقط بالبيانات الوصفية غير المصوّرة (الحالة، نوع الوثيقة، تاريخ القرار، معرّف المراجع الداخلي، ورمز السبب القياسي).</li>
+    </ul>
+  </div>
+  <div class="section-box">
+    <h3>تقارير الأعطال والتشخيص (Firebase Crashlytics)</h3>
+    <p>في <strong>إصدارات الجوال الرسمية فقط</strong> (معطّلة في وضع التطوير وعلى الويب)، يستخدم NoSit خدمة <strong>Firebase Crashlytics</strong> &mdash; <strong>دون Google Analytics ودون معرّفات إعلانية</strong> &mdash; لتلقي سجلات الأعطال وبيانات التشخيص ومعرّف تثبيت Crashlytics ومعرّف مُشفّر باتجاه واحد (SHA-256 مختصر <code>u_&lt;16 hex&gt;</code>) فقط لتحسين استقرار التطبيق. يتم حذف البريد الإلكتروني والرموز وأرقام الهواتف ومسارات الوثائق قبل الإرسال. لا تُستخدم هذه البيانات للإعلانات، وقد أُزيل إذن <code>AD_ID</code> من التطبيق.</p>
+  </div>
+  <p class="muted">للاستفسارات وحقوق الخصوصية وحذف الحساب: <a href="mailto:support@nosit.app">support@nosit.app</a></p>
+</section>
 
 <p class="muted">This privacy policy is publicly hosted at <a href="https://nosit.app/privacy">https://nosit.app/privacy</a> and is accessible without login, password, or file download.</p>
 
