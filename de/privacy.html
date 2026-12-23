@@ -4,7 +4,7 @@
   <title>Datenschutzerklärung — NoSit</title>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Datenschutzerklärung für NoSit: Kontolöschung, Speicherfristen, EU-Speicherung für Identitätsprüfung (Frankfurt europe-west3), Altersprüfung und Geoapify.">
+  <meta name="description" content="Datenschutzerklärung für NoSit: Kontolöschung, Speicherfristen, EU-Speicherung für Identitätsprüfung (Frankfurt europe-west3) und Geoapify.">
   <link rel="canonical" href="https://nosit.app/de/privacy">
   <link rel="alternate" hreflang="en" href="https://nosit.app/privacy">
   <link rel="alternate" hreflang="de" href="https://nosit.app/de/privacy">
@@ -69,7 +69,6 @@
   <a href="/de/privacy" onclick="localStorage.setItem('nosit_lang','de')">Deutsch</a>
   <a href="/privacy#ar">العربية</a>
   <a href="#konto-loeschen">Konto löschen</a>
-  <a href="/de/impressum">Impressum</a>
 </nav>
 
 <div class="section-box">
@@ -119,11 +118,6 @@
         <td>Manuelle Prüfung (kein Selfie, kein OCR, kein Gesichtsabgleich, max. 3 Einreichungen / 24 h, 18+)</td>
       </tr>
       <tr>
-        <td>Altersprüfung / Geburtsdatum (<code>users/{uid}/private/age</code>)</td>
-        <td>Privat gespeichert solange das Konto besteht; sofort gelöscht bei Kontolöschung. Eingaben unter 16 Jahren werden blockiert und <strong>nicht gespeichert</strong>.</td>
-        <td>Mindestalter 16 Jahre (18+ für Identitätsprüfung &amp; verifizierte Trainer); Trennung von 16–17-Jährigen im Erwachsenen-Feed</td>
-      </tr>
-      <tr>
         <td>Absturzberichte (Firebase Crashlytics)</td>
         <td>Nur Release-Mobilbuilds (90 Tage Retention). Keine Google-Analytics-Kopplung, keine Werbe-IDs (<code>AD_ID</code> entfernt).</td>
         <td>Stabilität und Fehlerbehebung</td>
@@ -147,16 +141,7 @@
   </ul>
 </div>
 
-<h2>2. Altersprüfung &amp; Geburtsdatum (<code>age_gate_v1</code>)</h2>
-<div class="section-box">
-  <ul>
-    <li><strong>Mindestalter:</strong> NoSit ist ab <strong>16 Jahren</strong> nutzbar (<strong>18+</strong> für optionale Identitätsprüfung und verifizierte Trainer). Wird ein Alter unter 16 Jahren eingegeben, wird die Registrierung sofort blockiert und das Geburtsdatum <strong>nicht gespeichert</strong>.</li>
-    <li><strong>Privatsphäre:</strong> Dein Geburtsdatum wird ausschließlich privat in <code>users/{uid}/private/age</code> abgelegt und nie anderen Nutzenden angezeigt.</li>
-    <li><strong>Sicherheitskennzeichen:</strong> Der Server leitet <code>ageBand</code>, <code>isMinor</code> und <code>ageVerifiedAt</code> ab, damit 16–17-Jährige automatisch vom Erwachsenen-Feed in „Spieler finden“ getrennt werden.</li>
-  </ul>
-</div>
-
-<h2>3. Standortdaten &amp; Drittanbieter</h2>
+<h2>2. Standortdaten &amp; Drittanbieter</h2>
 <ul>
   <li><strong>Kein präziser Standort auf Android (ab 1.3.0):</strong> NoSit fragt keinen präzisen Standort (<code>ACCESS_FINE_LOCATION</code>) und keinen Hintergrundstandort mehr ab.</li>
   <li><strong>Google Firebase:</strong> Authentifizierung, Cloud Firestore, Cloud Functions, Cloud Storage, Push-Benachrichtigungen (FCM), Remote Config und Crashlytics (nur Release-Mobile-Builds, ohne Werbe-ID).</li>
@@ -164,7 +149,7 @@
   <li><strong>KI-Coach (<code>generateCoachText</code>):</strong> Es werden nur Vorname, Kennzahlen (Pausen, Streak, Level, Spiele/Woche, Tageszeit), Kategorie, Sprache und der kurze lokale Vorschlagstext übermittelt — keine E-Mail, keine Koordinaten, keine Chattexte.</li>
 </ul>
 
-<h2>4. Deine Rechte nach DSGVO</h2>
+<h2>3. Deine Rechte nach DSGVO</h2>
 <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Datenübertragbarkeit sowie Widerruf erteilter Einwilligungen (Art. 15–21 DSGVO). Zudem steht dir ein Beschwerderecht bei einer Datenschutzaufsichtsbehörde zu (in Österreich: Datenschutzbehörde, <a href="https://www.dsb.gv.at" target="_blank" rel="noopener noreferrer">dsb.gv.at</a>).</p>
 
 <div class="contact">
@@ -178,7 +163,6 @@
   <a href="/de/">Startseite</a>
   <a href="/de/privacy">Datenschutz</a>
   <a href="/de/terms">Nutzungsbedingungen</a>
-  <a href="/de/impressum">Impressum</a>
   <span>&copy; 2026 NoSit</span>
 </footer>
 </body>
