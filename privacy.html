@@ -5,6 +5,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="canonical" href="https://nosit.app/privacy">
+  <link rel="alternate" hreflang="en" href="https://nosit.app/privacy">
+  <link rel="alternate" hreflang="de" href="https://nosit.app/de/privacy">
+  <link rel="alternate" hreflang="x-default" href="https://nosit.app/privacy">
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -103,12 +106,13 @@
 <body>
 
 <h1>NoSit Privacy Policy</h1>
-<p><strong>Last updated: December 23, 2026 (App version 1.9.3)</strong></p>
+<p><strong>Last updated: December 23, 2026 (App version 1.9.4)</strong></p>
 <nav class="lang-nav" aria-label="Language sections">
   <a href="#en">English</a>
-  <a href="#de">Deutsch</a>
+  <a href="/de/privacy" onclick="localStorage.setItem('nosit_lang','de')">Deutsch</a>
   <a href="#ar">العربية</a>
   <a href="#delete-account">Delete account</a>
+  <a href="/impressum">Impressum</a>
 </nav>
 <div id="en"></div>
 
@@ -222,8 +226,13 @@
       </tr>
       <tr>
         <td>Optional Player Identity Verification (ID photos &amp; metadata, <code>identity_verifications</code>)</td>
-        <td>Staging upload deleted immediately on submission; submitted document images are stored privately in encrypted Google Cloud Storage (<code>US-EAST1</code>, United States) and <strong>automatically deleted within 7 days after the review decision</strong> (or <strong>immediately</strong> on withdraw, revoke, or account deletion). Minimal non-image metadata (status, document type, decision date, backend-only reviewer ID, preset reason code) is retained for abuse prevention and auditability.</td>
-        <td>Optional "Verified Player" badge via manual human review only (no selfie, no OCR, no face matching; max 3 submissions per 24 hours)</td>
+        <td>Staging upload is replaced by a short-lived V4 signed PUT upload URL directly into our dedicated EU bucket (<strong><code>fitdesk-prod-2026-identity-eu</code>, <code>europe-west3</code> Frankfurt, Germany</strong>; single region, uniform bucket-level access, public access prevention enforced, no versioning, soft-delete <code>0s</code>). Submitted document images are <strong>automatically deleted within 7 days after the review decision</strong> (or <strong>immediately</strong> on withdraw, revoke, or account deletion), with an automated <strong>14-day Cloud Storage lifecycle backstop</strong>. Minimal non-image metadata (status, document type, decision date, backend-only reviewer ID, preset reason code) is retained for abuse prevention and auditability.</td>
+        <td>Optional "Verified Player" badge via manual human review only (no selfie, no OCR, no face matching; max 3 submissions per 24 hours; 18+ required)</td>
+      </tr>
+      <tr>
+        <td>Age verification / Date of birth (<code>users/{uid}/private/age</code>)</td>
+        <td>Stored strictly privately while your account is active and deleted immediately on account deletion (never shown to other users). Under-16 sign-ups are blocked without storing the entered date of birth.</td>
+        <td>Enforce minimum age 16 (18+ for ID verification and verified trainers) and derive server-managed <code>ageBand</code> / <code>isMinor</code> flags to isolate minors from adult Play Discovery</td>
       </tr>
       <tr>
         <td>Crash reporting &amp; diagnostics (Firebase Crashlytics)</td>
@@ -361,12 +370,22 @@
 
 <h2 id="id-verification">8b. Optional Player Identity Verification (Verified Player Badge)</h2>
 <div class="section-box">
-  <p>You may voluntarily verify your identity to receive a <strong>"Verified Player"</strong> badge on your NoSit profile. If you choose to apply, you submit a photo of a government-issued ID document (passport, national ID card, or driver's licence; you may mask or cover your document number before uploading). We do <strong>not</strong> require a selfie and do <strong>not</strong> use automated face matching, OCR, or biometric processing &mdash; every request is reviewed <strong>manually</strong> by authorized NoSit staff only. Submissions are rate-limited to <strong>3 submissions per 24 hours</strong>.</p>
+  <p>You may voluntarily verify your identity to receive a <strong>"Verified Player"</strong> badge on your NoSit profile (18+ required). If you choose to apply, you submit a photo of a government-issued ID document (passport, national ID card, or driver's licence; you may mask or cover your document number before uploading). We do <strong>not</strong> require a selfie and do <strong>not</strong> use automated face matching, OCR, or biometric processing &mdash; every request is reviewed <strong>manually</strong> by authorized NoSit staff only. Submissions are rate-limited to <strong>3 submissions per 24 hours</strong>.</p>
   <ul>
     <li><strong>Purpose &amp; legal basis:</strong> Trust, safety, and fraud prevention; processed strictly on your explicit consent (GDPR Art. 6(1)(a)), which you may withdraw at any time.</li>
-    <li><strong>Who can see images:</strong> Uploaded images cannot be viewed publicly and cannot be re-read even by your own device after upload. Access is restricted strictly to authorized NoSit reviewers (<code>owner</code> / <code>trainer_reviewer</code> with <code>apps.evidence</code> permission) via short-lived 5-minute signed URLs, with every document view recorded in an immutable audit log (<code>admin_audit</code>).</li>
-    <li><strong>Storage &amp; Cloud regions:</strong> Cloud Firestore and Cloud Functions operate in <strong><code>europe-west3</code> (Frankfurt, EU)</strong>. Firebase Cloud Storage (<code>fitdesk-prod-2026.firebasestorage.app</code>) is hosted in <strong>Google Cloud <code>US-EAST1</code> (United States)</strong> under Google Cloud contractual data-protection safeguards (Standard Contractual Clauses / EU-US Data Privacy Framework).</li>
-    <li><strong>Retention &amp; deletion:</strong> Staging uploads are deleted immediately on submit. Submitted document images are <strong>automatically deleted within 7 days after the review decision</strong> (by our daily scheduled purge), or <strong>immediately</strong> if you withdraw a pending request, if a badge is revoked, or if you delete your account. Only minimal non-image metadata (status, document type, decision date, backend-only reviewer ID, and preset reason code) is retained for abuse prevention and auditability.</li>
+    <li><strong>Upload &amp; access controls:</strong> Uploads go directly to our private EU bucket via a short-lived <strong>V4 signed upload URL</strong> (no direct public or client Firebase Storage read/write). Uploaded images cannot be viewed publicly and cannot be re-read even by your own device after upload. Access is restricted strictly to authorized NoSit reviewers (<code>owner</code> / <code>trainer_reviewer</code> with <code>apps.evidence</code> permission) via short-lived 5-minute signed URLs, with every document view recorded in an immutable audit log (<code>admin_audit</code>).</li>
+    <li><strong>EU Cloud storage region:</strong> From app version <strong>1.9.4</strong>, new player identity verification documents are stored exclusively in our dedicated European Cloud Storage bucket <strong><code>fitdesk-prod-2026-identity-eu</code> in <code>europe-west3</code> (Frankfurt, Germany; single region)</strong> with uniform bucket-level access, public access prevention enforced, object versioning disabled, and soft-delete disabled (<code>0s</code>) so deletion is immediate and real. Cloud Firestore and Cloud Functions also operate in <strong><code>europe-west3</code> (Frankfurt, EU)</strong>. (Earlier trainer verification records pending migration and legacy assets in the default bucket remain under Google Cloud contractual safeguards.)</li>
+    <li><strong>Retention &amp; deletion:</strong> Submitted document images are <strong>automatically deleted within 7 days after the review decision</strong> (by our daily scheduled purge), or <strong>immediately</strong> if you withdraw a pending request, if a badge is revoked, or if you delete your account. An automated <strong>14-day Cloud Storage lifecycle rule</strong> acts as an additional deletion backstop. Only minimal non-image metadata (status, document type, decision date, backend-only reviewer ID, and preset reason code) is retained for abuse prevention and auditability.</li>
+  </ul>
+</div>
+
+<h2 id="age-gate">8d. Age Verification &amp; Date of Birth (age_gate_v1)</h2>
+<div class="section-box">
+  <p>Where enabled, NoSit asks for your date of birth to apply age-appropriate safety protections:</p>
+  <ul>
+    <li><strong>Minimum age:</strong> You must be at least <strong>16 years old</strong> to use NoSit (and at least <strong>18 years old</strong> for optional ID verification and verified trainer applications). If an entered date of birth indicates an age under 16, sign-up is blocked immediately and the date of birth is <strong>not stored</strong>.</li>
+    <li><strong>Privacy &amp; storage:</strong> Your exact date of birth is stored strictly privately in <code>users/{uid}/private/age</code> (readable only by you and server-side safety logic; never shown to other users).</li>
+    <li><strong>Server-managed safety flags:</strong> Our server derives immutable <code>ageBand</code>, <code>isMinor</code>, and <code>ageVerifiedAt</code> values so minors (16&ndash;17) are automatically isolated from adult Play Discovery feeds.</li>
   </ul>
 </div>
 
@@ -394,7 +413,7 @@
 <p>To exercise any of these rights, contact us at <a href="mailto:support@nosit.app">support@nosit.app</a>. We will respond within 30 days.</p>
 
 <h2>11. Children's Privacy</h2>
-<p>NoSit is intended for users 18 years of age and older, and Play Discovery features enforce an 18+ eligibility check. We do not knowingly collect personal data from children under 18. If we become aware that we have inadvertently collected data from someone under 18, we will promptly delete it. Contact <a href="mailto:support@nosit.app">support@nosit.app</a> if you believe a minor has provided personal data.</p>
+<p>NoSit is not directed at children under 16. Where age verification (<code>age_gate_v1</code>) is enabled, users must be at least <strong>16 years old</strong> (with minors aged 16–17 isolated from adult Play Discovery feeds); optional identity verification, verified trainer applications, and adult Play Discovery features enforce an <strong>18+</strong> eligibility check. We do not knowingly collect personal data from children under 16 (and under-16 sign-ups are blocked without storing the entered date of birth). If we become aware that we have inadvertently collected data from someone under 16, we will promptly delete it. Contact <a href="mailto:support@nosit.app">support@nosit.app</a> if you believe a minor has provided personal data.</p>
 
 <h2>12. Changes to This Policy</h2>
 <p>We may update this Privacy Policy from time to time to reflect changes in our features, practices, or applicable law. When we make updates, we update the "Last updated" date at the top of this page. Continued use of NoSit after updates are posted constitutes acceptance of the updated policy.</p>
@@ -409,45 +428,54 @@
 
 <section id="de" lang="de">
   <hr style="margin: 36px 0; border: 0; border-top: 2px solid #e5e7eb;">
-  <h2>Deutsch &mdash; Identit&auml;tspr&uuml;fung &amp; Absturzberichte (1.9.3)</h2>
+  <h2>Deutsch &mdash; Identit&auml;tspr&uuml;fung, Alterspr&uuml;fung &amp; Absturzberichte (1.9.4)</h2>
+  <p>Die vollst&auml;ndige deutsche Datenschutzerkl&auml;rung findest du unter <a href="/de/privacy">nosit.app/de/privacy</a>.</p>
   <div class="section-box">
     <h3>Optionale Identit&auml;tspr&uuml;fung (Abzeichen &bdquo;Verifizierter Spieler&ldquo;)</h3>
-    <p>Du kannst deine Identit&auml;t freiwillig pr&uuml;fen lassen, um das Abzeichen &bdquo;Verifizierter Spieler&ldquo; zu erhalten. Daf&uuml;r l&auml;dst du ein Foto eines amtlichen Ausweisdokuments hoch (Reisepass, Personalausweis oder F&uuml;hrerschein; die Dokumentennummer kannst du vorher abdecken). Wir verlangen <strong>kein</strong> Selfie und setzen <strong>kein</strong> automatisches Gesichtsabgleichen, kein OCR und keine biometrischen Verfahren ein &mdash; jede Anfrage wird <strong>manuell</strong> durch autorisierte NoSit-Mitarbeitende gepr&uuml;ft (maximal <strong>3 Einreichungen pro 24 Stunden</strong>).</p>
+    <p>Du kannst deine Identit&auml;t freiwillig pr&uuml;fen lassen (Mindestalter 18 Jahre), um das Abzeichen &bdquo;Verifizierter Spieler&ldquo; zu erhalten. Daf&uuml;r l&auml;dst du ein Foto eines amtlichen Ausweisdokuments hoch (Reisepass, Personalausweis oder F&uuml;hrerschein; die Dokumentennummer kannst du vorher abdecken). Wir verlangen <strong>kein</strong> Selfie und setzen <strong>kein</strong> automatisches Gesichtsabgleichen, kein OCR und keine biometrischen Verfahren ein &mdash; jede Anfrage wird <strong>manuell</strong> durch autorisierte NoSit-Mitarbeitende gepr&uuml;ft (maximal <strong>3 Einreichungen pro 24 Stunden</strong>).</p>
     <ul>
       <li><strong>Zweck &amp; Rechtsgrundlage:</strong> Vertrauen, Sicherheit und Missbrauchspr&auml;vention auf Grundlage deiner ausdr&uuml;cklichen Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), jederzeit widerrufbar.</li>
-      <li><strong>Zugriff:</strong> Bilder sind weder &ouml;ffentlich noch nach dem Upload f&uuml;r dein eigenes Ger&auml;t erneut lesbar. Nur autorisierte Pr&uuml;fende (<code>owner</code> / <code>trainer_reviewer</code> mit Berechtigung <code>apps.evidence</code>) k&ouml;nnen sie &uuml;ber kurzlebige signierte URLs (5 Minuten) &ouml;ffnen; jeder Zugriff wird unver&auml;nderlich in <code>admin_audit</code> protokolliert.</li>
-      <li><strong>Speicherorte (Regionen):</strong> Cloud Firestore und Cloud Functions laufen in <strong><code>europe-west3</code> (Frankfurt, EU)</strong>. Firebase Cloud Storage (<code>fitdesk-prod-2026.firebasestorage.app</code>) liegt in <strong>Google Cloud <code>US-EAST1</code> (USA)</strong> unter vertraglichen Datenschutzgarantien von Google Cloud (Standardvertragsklauseln / EU-US Data Privacy Framework).</li>
-      <li><strong>L&ouml;schfristen:</strong> Tempor&auml;re Upload-Dateien werden beim Absenden sofort gel&ouml;scht. Eingereichte Dokumentbilder werden <strong>innerhalb von 7 Tagen nach der Entscheidung automatisch gel&ouml;scht</strong> &mdash; oder <strong>sofort</strong>, wenn du eine offene Anfrage zur&uuml;ckziehst, das Abzeichen entzogen wird oder du dein Konto l&ouml;schst. Gespeichert bleiben lediglich minimale Metadaten (Status, Dokumenttyp, Entscheidungsdatum, interne Pr&uuml;fer-ID und Grundcode).</li>
+      <li><strong>Upload &amp; Zugriff:</strong> Der Upload erfolgt direkt &uuml;ber eine kurzlebige <strong>V4-signierte Upload-URL</strong>. Bilder sind weder &ouml;ffentlich noch nach dem Upload f&uuml;r dein eigenes Ger&auml;t erneut lesbar. Nur autorisierte Pr&uuml;fende (<code>owner</code> / <code>trainer_reviewer</code> mit Berechtigung <code>apps.evidence</code>) k&ouml;nnen sie &uuml;ber kurzlebige signierte URLs (5 Minuten) &ouml;ffnen; jeder Zugriff wird unver&auml;nderlich in <code>admin_audit</code> protokolliert.</li>
+      <li><strong>EU-Speicherort:</strong> Neue Dokumente der Identit&auml;tspr&uuml;fung (ab Version <strong>1.9.4</strong>) werden ausschließlich in unserem dedizierten europ&auml;ischen Bucket <strong><code>fitdesk-prod-2026-identity-eu</code> in <code>europe-west3</code> (Frankfurt am Main, Deutschland; Single-Region)</strong> mit Uniform Bucket-Level Access, erzwungener Sperre &ouml;ffentlichen Zugriffs, deaktiviertem Versioning und deaktiviertem Soft-Delete (<code>0s</code>) gespeichert. Auch Cloud Firestore und Cloud Functions laufen in <strong><code>europe-west3</code> (Frankfurt, EU)</strong>.</li>
+      <li><strong>L&ouml;schfristen:</strong> Eingereichte Dokumentbilder werden <strong>innerhalb von 7 Tagen nach der Entscheidung automatisch gel&ouml;scht</strong> &mdash; oder <strong>sofort</strong>, wenn du eine offene Anfrage zur&uuml;ckziehst, das Abzeichen entzogen wird oder du dein Konto l&ouml;schst. Eine automatische <strong>14-Tage-Lifecycle-Regel</strong> dient als zus&auml;tzliche L&ouml;schabsicherung. Gespeichert bleiben lediglich minimale Metadaten (Status, Dokumenttyp, Entscheidungsdatum, interne Pr&uuml;fer-ID und Grundcode).</li>
     </ul>
+  </div>
+  <div class="section-box">
+    <h3>Alterspr&uuml;fung &amp; Geburtsdatum (<code>age_gate_v1</code>)</h3>
+    <p>Sofern aktiviert, erfragt NoSit dein Geburtsdatum zum Schutz von Jugendlichen: Das Mindestalter f&uuml;r NoSit betr&auml;gt <strong>16 Jahre</strong> (<strong>18+</strong> f&uuml;r Identit&auml;tspr&uuml;fung und verifizierte Trainer). Bei einem Alter unter 16 Jahren wird die Registrierung blockiert, <strong>ohne</strong> das Geburtsdatum zu speichern. Das Geburtsdatum wird ausschließlich privat unter <code>users/{uid}/private/age</code> gespeichert und nie anderen Nutzenden angezeigt. Der Server leitet daraus <code>ageBand</code> / <code>isMinor</code> ab, um 16&ndash;17-J&auml;hrige vom Erwachsenen-Feed in „Spieler finden“ zu trennen.</p>
   </div>
   <div class="section-box">
     <h3>Absturzberichte &amp; Diagnosen (Firebase Crashlytics)</h3>
     <p>Ausschließlich in <strong>Release-Mobilversionen</strong> (in Debug-Builds und im Web deaktiviert) nutzt NoSit <strong>Firebase Crashlytics</strong> &mdash; <strong>ohne Google Analytics und ohne Werbe-IDs</strong> &mdash; zur Fehlerbehebung und Stabilit&auml;tsverbesserung. &Uuml;bermittelt werden Absturzprotokolle, technische Diagnosedaten, die Crashlytics-Installations-ID sowie ausschließlich eine einseitig gek&uuml;rzte SHA-256-Hash-Kennung (<code>u_&lt;16 hex&gt;</code>). E-Mail-Adressen, Tokens, Telefonnummern und <code>identity_verification/</code>-Pfade werden vorab entfernt. Keine Nutzung f&uuml;r Werbung; die Android-Berechtigung <code>AD_ID</code> ist entfernt.</p>
   </div>
-  <p class="muted">Kontakt f&uuml;r Datenschutz &amp; L&ouml;schanfragen: <a href="mailto:support@nosit.app">support@nosit.app</a></p>
+  <p class="muted">Kontakt f&uuml;r Datenschutz &amp; L&ouml;schanfragen: <a href="mailto:support@nosit.app">support@nosit.app</a> &middot; <a href="/de/impressum">Impressum</a></p>
 </section>
 
 <section id="ar" lang="ar" dir="rtl" class="rtl">
   <hr style="margin: 36px 0; border: 0; border-top: 2px solid #e5e7eb;">
-  <h2>العربية &mdash; توثيق الهوية وتقارير الأعطال (1.9.3)</h2>
+  <h2>العربية &mdash; توثيق الهوية، التحقق من العمر وتقارير الأعطال (1.9.4)</h2>
   <div class="section-box">
     <h3>التوثيق الاختياري للهوية (شارة &laquo;لاعب موثّق&raquo;)</h3>
-    <p>يمكنك توثيق هويتك اختياريًا للحصول على شارة &laquo;لاعب موثّق&raquo; في ملفك الشخصي على NoSit عبر رفع صورة لوثيقة هوية رسمية (جواز سفر، بطاقة هوية وطنية، أو رخصة قيادة؛ ويمكنك تغطية رقم الوثيقة قبل الرفع). لا نطلب صورة سيلفي ولا نستخدم مطابقة الوجوه الآلية أو تقنية OCR أو أي معالجة حيوية (بيومترية) &mdash; تتم مراجعة كل طلب <strong>يدويًا</strong> فقط من قبل فريق NoSit المعتمد (بحد أقصى <strong>3 طلبات كل 24 ساعة</strong>).</p>
+    <p>يمكنك توثيق هويتك اختياريًا (للبالغين 18+) للحصول على شارة &laquo;لاعب موثّق&raquo; في ملفك الشخصي على NoSit عبر رفع صورة لوثيقة هوية رسمية (جواز سفر، بطاقة هوية وطنية، أو رخصة قيادة؛ ويمكنك تغطية رقم الوثيقة قبل الرفع). لا نطلب صورة سيلفي ولا نستخدم مطابقة الوجوه الآلية أو تقنية OCR أو أي معالجة حيوية (بيومترية) &mdash; تتم مراجعة كل طلب <strong>يدويًا</strong> فقط من قبل فريق NoSit المعتمد (بحد أقصى <strong>3 طلبات كل 24 ساعة</strong>).</p>
     <ul>
       <li><strong>الغرض والأساس القانوني:</strong> تعزيز الثقة والأمان ومنع الاحتيال بناءً على موافقتك الصريحة مع إمكانية سحبها في أي وقت.</li>
-      <li><strong>من يمكنه رؤية الصور:</strong> الصور غير عامة ولا يمكن حتى لجهازك إعادة قراءتها بعد الرفع. يقتصر الوصول على المراجعين المعتمدين فقط عبر روابط مؤقتة لمدة 5 دقائق، مع تسجيل كل عملية عرض في سجل تدقيق غير قابل للتعديل (<code>admin_audit</code>).</li>
-      <li><strong>مناطق التخزين السحابي:</strong> تعمل Firestore وCloud Functions في <strong><code>europe-west3</code> (فرانكفورت، الاتحاد الأوروبي)</strong>. يُحفظ تخزين الصور Firebase Cloud Storage (<code>fitdesk-prod-2026.firebasestorage.app</code>) في <strong>Google Cloud <code>US-EAST1</code> (الولايات المتحدة)</strong> ضمن ضمانات حماية البيانات التعاقدية من Google Cloud.</li>
-      <li><strong>مدة الاحتفاظ والحذف:</strong> تُحذف ملفات الرفع المؤقتة فور الإرسال. وتُحذف صور الوثائق <strong>تلقائيًا خلال 7 أيام من صدور القرار</strong>، أو <strong>فورًا</strong> عند سحب الطلب أو إلغاء الشارة أو حذف الحساب. نحتفظ فقط بالبيانات الوصفية غير المصوّرة (الحالة، نوع الوثيقة، تاريخ القرار، معرّف المراجع الداخلي، ورمز السبب القياسي).</li>
+      <li><strong>الرفع والوصول:</strong> يتم الرفع مباشرةً عبر رابط رفع مؤقت موقّع (<strong>V4 signed URL</strong>). الصور غير عامة ولا يمكن حتى لجهازك إعادة قراءتها بعد الرفع. يقتصر الوصول على المراجعين المعتمدين فقط عبر روابط مؤقتة لمدة 5 دقائق، مع تسجيل كل عملية عرض في سجل تدقيق غير قابل للتعديل (<code>admin_audit</code>).</li>
+      <li><strong>التخزين الأوروبي (الاتحاد الأوروبي):</strong> اعتبارًا من الإصدار <strong>1.9.4</strong>، تُخزَّن صور توثيق الهوية الجديدة حصريًا في حاوية تخزين أوروبية مخصصة <strong><code>fitdesk-prod-2026-identity-eu</code> في <code>europe-west3</code> (فرانكفورت، ألمانيا؛ منطقة مفردة)</strong> مع وصول موحّد على مستوى الحاوية، ومنع الوصول العام، وتعطيل تعدد الإصدارات، وتعطيل الحذف المؤقت (<code>0s</code>) ليكون الحذف فعليًا وفوريًا. كما تعمل Firestore وCloud Functions في <strong><code>europe-west3</code> (فرانكفورت، الاتحاد الأوروبي)</strong>.</li>
+      <li><strong>مدة الاحتفاظ والحذف:</strong> تُحذف صور الوثائق <strong>تلقائيًا خلال 7 أيام من صدور القرار</strong>، أو <strong>فورًا</strong> عند سحب الطلب أو إلغاء الشارة أو حذف الحساب، مع قاعدة دورة حياة آلية لمدة <strong>14 يومًا</strong> كضمان إضافي للحذف. نحتفظ فقط بالبيانات الوصفية غير المصوّرة (الحالة، نوع الوثيقة، تاريخ القرار، معرّف المراجع الداخلي، ورمز السبب القياسي).</li>
     </ul>
+  </div>
+  <div class="section-box">
+    <h3>التحقق من العمر وتاريخ الميلاد (<code>age_gate_v1</code>)</h3>
+    <p>عند التفعيل، يطلب NoSit تاريخ الميلاد لتطبيق معايير السلامة العمرية: الحد الأدنى للعمر هو <strong>16 عامًا</strong> (و<strong>18+</strong> لتوثيق الهوية وطلبات المدربين الموثّقين). يتم حظر التسجيل لمن هم دون 16 عامًا <strong>دون حفظ</strong> تاريخ الميلاد. يُحفظ تاريخ الميلاد بشكل خاص تمامًا في <code>users/{uid}/private/age</code> ولا يظهر أبدًا للمستخدمين الآخرين، بينما يشتق الخادم قيم <code>ageBand</code> / <code>isMinor</code> لعزل القاصرين عن خلاصة البالغين في ميزة &laquo;البحث عن لاعبين&raquo;.</p>
   </div>
   <div class="section-box">
     <h3>تقارير الأعطال والتشخيص (Firebase Crashlytics)</h3>
     <p>في <strong>إصدارات الجوال الرسمية فقط</strong> (معطّلة في وضع التطوير وعلى الويب)، يستخدم NoSit خدمة <strong>Firebase Crashlytics</strong> &mdash; <strong>دون Google Analytics ودون معرّفات إعلانية</strong> &mdash; لتلقي سجلات الأعطال وبيانات التشخيص ومعرّف تثبيت Crashlytics ومعرّف مُشفّر باتجاه واحد (SHA-256 مختصر <code>u_&lt;16 hex&gt;</code>) فقط لتحسين استقرار التطبيق. يتم حذف البريد الإلكتروني والرموز وأرقام الهواتف ومسارات الوثائق قبل الإرسال. لا تُستخدم هذه البيانات للإعلانات، وقد أُزيل إذن <code>AD_ID</code> من التطبيق.</p>
   </div>
-  <p class="muted">للاستفسارات وحقوق الخصوصية وحذف الحساب: <a href="mailto:support@nosit.app">support@nosit.app</a></p>
+  <p class="muted">للاستفسارات وحقوق الخصوصية وحذف الحساب: <a href="mailto:support@nosit.app">support@nosit.app</a> &middot; <a href="/impressum">Impressum</a></p>
 </section>
 
-<p class="muted">This privacy policy is publicly hosted at <a href="https://nosit.app/privacy">https://nosit.app/privacy</a> and is accessible without login, password, or file download.</p>
+<p class="muted">This privacy policy is publicly hosted at <a href="https://nosit.app/privacy">https://nosit.app/privacy</a> and is accessible without login, password, or file download. &middot; <a href="/impressum">Legal Notice / Impressum</a> &middot; <a href="/terms">Terms of Service</a></p>
 
 </body>
 </html>
