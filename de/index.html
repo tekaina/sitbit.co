@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"NoSit","applicationCategory":"HealthApplication","operatingSystem":"Android, Web","inLanguage":["de","en"],"url":"https://nosit.app/de/","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}
+{"softwareVersion":"1.9.9","@context":"https://schema.org","@type":"SoftwareApplication","name":"NoSit","applicationCategory":"HealthApplication","operatingSystem":"Android, Web","inLanguage":["de","en"],"url":"https://nosit.app/de/","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}
 </script>
 <style>
 /* Shared NoSit Web Design Tokens — mirrored 1-to-1 in app design tokens */
@@ -220,6 +220,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
   .btn:hover{transform:none}
 }
 </style>
+  <meta name="app-version" content="1.9.9+112"/>
 </head>
 <body>
 <a class="skip" href="#main">Zum Hauptinhalt springen</a>
@@ -397,6 +398,20 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
       </div>
     </div>
   </section>
+<!-- NOSIT_WHATS_NEW_START:1.9.9+112 -->
+<section class="container" style="padding:28px 20px;" aria-label="Neu in NoSit">
+  <h2>Neu in NoSit (v1.9.9+112)</h2>
+  <p>Spielen startet direkt mit klaren Karten, sicherem Annehmen und echten Avataren.</p>
+  <ul>
+      <li>Angenommene Vorschläge öffnen das bestätigte Spiel direkt.</li>
+      <li>Spielkarten zeigen bis zu 4 Fotos (Host zuerst) plus +N.</li>
+      <li>Mitteilungen gruppieren nach Zeit mit Sportarten und Avataren.</li>
+      <li>Abgelaufene Anfragen verschwinden automatisch aus dem Postfach.</li>
+      <li>Kompaktere Spielerkarten mit Live-Status, Vorschau und Filter.</li>
+      <li>Der Pausenring auf Heute zeigt die echte Sitzzeit.</li>
+  </ul>
+</section>
+<!-- NOSIT_WHATS_NEW_END -->
 </main>
 
 <footer class="footer">
@@ -441,6 +456,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
       <span>Android-App auf Google Play &amp; Web-Organizer auf app.nosit.app</span>
     </div>
   </div>
+  <div style="text-align:center;font-size:12px;opacity:0.75;margin-top:8px;"><span data-nosit-app-version="1.9.9+112">App v1.9.9</span></div>
 </footer>
 
 <script>
